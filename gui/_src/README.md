@@ -30,6 +30,9 @@ diz que cada sistema "existe e roda" — se algum for desligado, sai daqui tamb�
 **PDFs:** gerados da própria página com `@media print` (Chromium, A4). Mudou o conteúdo,
 gere de novo os dois (`curriculo-...pdf` em PT, `resume-...pdf` em EN).
 
+**CV de 2 páginas:** `cv.mjs` monta o HTML com o próprio conteúdo (PT e EN), a foto, a fonte e o QR code
+embutidos, e imprime `cv-guilherme-keidi-suzuki.pdf` e `cv-guilherme-keidi-suzuki-en.pdf`. Rode `TOOLS=/home/claude/tools node gui/_src/cv.mjs`.
+
 **Reel:** `reel.html` é a composição do HyperFrames (1080×1920, 21,5 s). Para renderizar,
 copie para uma pasta como `index.html`, com `assets/gsap.min.js` e as fontes em `assets/fonts/`
 (Archivo `archivo-latin-standard-normal.woff2` e os quatro arquivos 700 da Shippori Mincho do

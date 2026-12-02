@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://suzuki.cuoncient.com/">
 <meta property="og:title" content="Currículo de Guilherme Keidi Suzuki">
 <meta property="og:description" content="Desenvolvedor fullstack com 4 anos de experiência focado em IA. Aplicativos, agentes de IA, automação de processos e vídeo com IA, com resultados documentados.">
-<meta property="og:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612021025">
+<meta property="og:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612021046">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Guilherme Keidi Suzuki, 鈴木 恵二, currículo">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Currículo de Guilherme Keidi Suzuki">
 <meta name="twitter:description" content="Desenvolvedor fullstack com 4 anos de experiência focado em IA. Aplicativos, agentes de IA, automação de processos e vídeo com IA, com resultados documentados.">
-<meta name="twitter:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612021025">
+<meta name="twitter:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612021046">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/gui/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/gui/app/apple-touch-icon.png">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link crossorigin href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/gui/gui.css?v=202612021025">
+<link rel="stylesheet" href="/gui/gui.css?v=202612021046">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">
 {
@@ -96,7 +96,13 @@
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn--ghost btn--sm js-pdf" href="/gui/curriculo-guilherme-keidi-suzuki.pdf" data-en-href="/gui/resume-guilherme-keidi-suzuki.pdf" download><span class="roll" data-en="PDF résumé">Currículo em PDF</span></a>
+      <details class="pdfs pdfs--bar">
+        <summary class="btn btn--ghost btn--sm"><span class="roll" data-en="PDF résumé">Currículo em PDF</span></summary>
+        <div class="pdfs__menu" role="list">
+          <a class="pdfs__op js-pdf" role="listitem" href="/gui/cv-guilherme-keidi-suzuki.pdf" data-en-href="/gui/cv-guilherme-keidi-suzuki-en.pdf" download><span data-en="Résumé">Currículo</span><small data-en="2 pages">2 páginas</small></a>
+          <a class="pdfs__op js-pdf" role="listitem" href="/gui/curriculo-guilherme-keidi-suzuki.pdf" data-en-href="/gui/resume-guilherme-keidi-suzuki.pdf" download><span data-en="Full résumé">Currículo completo</span><small data-en="6 pages">6 páginas</small></a>
+        </div>
+      </details>
     </div>
   </div>
   <span class="bar__prog" aria-hidden="true"></span>
@@ -124,7 +130,13 @@
       <p class="print-contato">WhatsApp +55 (11) 93352-8251, guikeidi@gmail.com, suzuki.cuoncient.com, github.com/yugksuzuki. <span data-en="Born August 21, 2000.">Nascido em 21/08/2000.</span></p>
       <div class="hero__cta" data-tec="GSAP quickTo: botões magnéticos (com mouse)" data-en-tec="GSAP quickTo: magnetic buttons (with a mouse)">
         <a class="btn btn--solid js-ima" href="https://wa.me/5511933528251?text=Ol%C3%A1%2C%20Guilherme.%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." data-en-href="https://wa.me/5511933528251?text=Hello%20Guilherme%2C%20I%20saw%20your%20r%C3%A9sum%C3%A9%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><span class="roll" data-en="Contact via WhatsApp">Contato pelo WhatsApp</span></a>
-        <a class="btn btn--ghost js-pdf js-ima" href="/gui/curriculo-guilherme-keidi-suzuki.pdf" data-en-href="/gui/resume-guilherme-keidi-suzuki.pdf" download><span class="roll" data-en="Download the PDF résumé">Baixar currículo em PDF</span></a>
+        <details class="pdfs">
+        <summary class="btn btn--ghost"><span class="roll" data-en="Download the PDF résumé">Baixar currículo em PDF</span></summary>
+        <div class="pdfs__menu" role="list">
+          <a class="pdfs__op js-pdf" role="listitem" href="/gui/cv-guilherme-keidi-suzuki.pdf" data-en-href="/gui/cv-guilherme-keidi-suzuki-en.pdf" download><span data-en="Résumé">Currículo</span><small data-en="2 pages">2 páginas</small></a>
+          <a class="pdfs__op js-pdf" role="listitem" href="/gui/curriculo-guilherme-keidi-suzuki.pdf" data-en-href="/gui/resume-guilherme-keidi-suzuki.pdf" download><span data-en="Full résumé">Currículo completo</span><small data-en="6 pages">6 páginas</small></a>
+        </div>
+      </details>
       </div>
     </div>
     <figure class="print-qr" aria-hidden="true">
@@ -1055,7 +1067,13 @@
       <p class="fim__p" data-en="Describe the current process and I'll reply with an assessment of what an app or agent can take on and what should stay with your team.">Descreva o processo atual e retorno com uma avaliação do que pode ser assumido por um aplicativo ou agente e do que deve permanecer com a equipe.</p>
       <div class="hero__cta">
         <a class="btn btn--solid js-ima" href="https://wa.me/5511933528251?text=Ol%C3%A1%2C%20Guilherme.%20Gostaria%20de%20conversar%20sobre%20um%20projeto." data-en-href="https://wa.me/5511933528251?text=Hello%20Guilherme%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><span class="roll" data-en="Contact via WhatsApp">Contato pelo WhatsApp</span></a>
-        <a class="btn btn--ghost js-pdf js-ima" href="/gui/curriculo-guilherme-keidi-suzuki.pdf" data-en-href="/gui/resume-guilherme-keidi-suzuki.pdf" download><span class="roll" data-en="Download the PDF résumé">Baixar currículo em PDF</span></a>
+        <details class="pdfs">
+        <summary class="btn btn--ghost"><span class="roll" data-en="Download the PDF résumé">Baixar currículo em PDF</span></summary>
+        <div class="pdfs__menu" role="list">
+          <a class="pdfs__op js-pdf" role="listitem" href="/gui/cv-guilherme-keidi-suzuki.pdf" data-en-href="/gui/cv-guilherme-keidi-suzuki-en.pdf" download><span data-en="Résumé">Currículo</span><small data-en="2 pages">2 páginas</small></a>
+          <a class="pdfs__op js-pdf" role="listitem" href="/gui/curriculo-guilherme-keidi-suzuki.pdf" data-en-href="/gui/resume-guilherme-keidi-suzuki.pdf" download><span data-en="Full résumé">Currículo completo</span><small data-en="6 pages">6 páginas</small></a>
+        </div>
+      </details>
       </div>
       <div class="app-oferta" data-tec="PWA (manifest + service worker) · APK em Trusted Web Activity" data-en-tec="PWA (manifest + service worker) · APK as a Trusted Web Activity">
         <h3 class="app-oferta__t" data-en="This résumé is also an app">Este currículo também é um app</h3>
@@ -1095,7 +1113,7 @@
 <script src="/gui/vendor/Flip.min.js" defer></script>
 <script src="/gui/vendor/DrawSVGPlugin.min.js" defer></script>
 <script src="/gui/vendor/lenis.min.js" defer></script>
-<script src="/gui/gui.js?v=202612021025" defer></script>
-<script type="module" src="/gui/hero3d.js?v=202612021025"></script>
+<script src="/gui/gui.js?v=202612021046" defer></script>
+<script type="module" src="/gui/hero3d.js?v=202612021046"></script>
 </body>
 </html>

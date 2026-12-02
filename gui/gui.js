@@ -489,6 +489,23 @@
     });
   }
 
+  /* ------------------------------------------------- menu do PDF (2 páginas ou completo) */
+  // <details> nativo: funciona sem JS; aqui só fecha ao clicar fora, com Esc e depois de escolher
+  function menuPdf() {
+    var ds = $$('.pdfs');
+    function fecha(exceto) { ds.forEach(function (d) { if (d !== exceto) d.open = false; }); }
+    ds.forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) fecha(d); });
+      $$('.pdfs__op', d).forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { d.open = false; }, 150); }); });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.pdfs')) fecha(null); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var aberto = ds.filter(function (d) { return d.open; })[0];
+      if (aberto) { aberto.open = false; aberto.querySelector('summary').focus(); }
+    });
+  }
+
   /* ------------------------------------------------- carimbo no PDF */
   // baixar o currículo "carimba" o 鈴木 ao lado do botão, como o hanko que assina um documento
   function carimbo() {
@@ -1263,6 +1280,7 @@
     magneticos();
     parede();
     carimbo();
+    menuPdf();
     apps();
     movimento();
     idiomas();

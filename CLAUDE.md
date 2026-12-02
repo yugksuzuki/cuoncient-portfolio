@@ -198,6 +198,13 @@ para o portfólio). Só os endereços `*.cuoncient.com` continuam, porque são o
 o desenho da marca como forma abstrata. E-mail pessoal: **guikeidi@gmail.com** (Perfil, contato, PDF, JSON-LD,
 vCard); no `/gui` o e-mail aparece por pedido dele, mesmo com a regra de só WhatsApp da raiz.
 
+**Dois PDFs de currículo (desde 02/12/2026).** Os botões de PDF (barra, capa e contato) são um `<details class="pdfs">`
+que abre duas opções: **Currículo, 2 páginas** (`cv-guilherme-keidi-suzuki.pdf` / `-en.pdf`, o CV principal para
+vagas, em três partes: dados pessoais e formação, conhecimento técnico e experiência com empresa e data) e
+**Currículo completo, 6 páginas** (os PDFs gerados da própria página). O CV de 2 páginas não sai da página: tem o
+conteúdo próprio em `gui/_src/cv.mjs` (rode `TOOLS=/home/claude/tools node gui/_src/cv.mjs`). Mudou experiência,
+cargo ou contato? Mude nos dois lugares. O início de "Desenvolvimento próprio" (2024) ainda precisa ser confirmado pelo Gui.
+
 **Sem nome de plataforma de terceiros em `/gui`.** Pedido do Gui em 27/10/2026: nada de "Wix" na
 página, no PDF ou no reel. A fase antiga é "sites em plataformas externas" e a virada, "migrei a agência
 para desenvolvimento próprio". (O portfólio da raiz também não cita o nome em texto; só os
