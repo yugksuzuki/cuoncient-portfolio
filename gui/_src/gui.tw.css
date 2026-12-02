@@ -784,6 +784,7 @@
   /* PDF para LinkedIn: blocos não se partem entre páginas; detalhes repetidos ficam só no site */
   .base > li, .camadas li, .stack > div, .etapa, .linha li { break-inside: avoid; }
   .so-pdf { display: inline; }
+  .so-tela { display: none; } /* no papel o cargo fica direto: sem "CEO da Cuoncient" no cabeçalho */
   .prod__url > span[data-en="See the site"] { display: none; }
   .base { break-before: avoid; }
   .modelos, .sub--modelos, .padroes, .sub--padroes, .sec--res { display: none !important; }

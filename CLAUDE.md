@@ -189,6 +189,15 @@ chave, troque lá, senão o app abre com barra de endereço. Passo a passo em `g
 Ao mexer no `sw.js`: ele nasce de `_src/sw.template.js` no `build.sh`, e o `vercel.json` o serve com
 `no-cache` para a versão nova chegar.
 
+**Sem "Cuoncient" no texto de `/gui` (desde 02/12/2026).** Pedido do Gui ao enviar o CV para uma vaga: o
+currículo apresenta o trabalho como **desenvolvimento próprio**, sem citar a agência. Cargo em todo lugar (capa,
+Perfil, PDF, reel, metas, manifest, vCard): "Desenvolvedor fullstack com 4 anos de experiência focado em IA". A seção
+`#cuon` virou "Desenvolvimento próprio", a experiência e a linha do tempo dizem "Desenvolvimento próprio", os
+cartões dizem "Projeto próprio"/"Uso próprio", e a barra mostra "Suzuki" (link para o topo, sem a marca nem o link
+para o portfólio). Só os endereços `*.cuoncient.com` continuam, porque são os links reais. O fundo do reel ainda usa
+o desenho da marca como forma abstrata. E-mail pessoal: **guikeidi@gmail.com** (Perfil, contato, PDF, JSON-LD,
+vCard); no `/gui` o e-mail aparece por pedido dele, mesmo com a regra de só WhatsApp da raiz.
+
 **Sem nome de plataforma de terceiros em `/gui`.** Pedido do Gui em 27/10/2026: nada de "Wix" na
 página, no PDF ou no reel. A fase antiga é "sites em plataformas externas" e a virada, "migrei a agência
 para desenvolvimento próprio". (O portfólio da raiz também não cita o nome em texto; só os

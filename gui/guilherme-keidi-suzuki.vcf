@@ -2,8 +2,8 @@ BEGIN:VCARD
 VERSION:3.0
 N:Suzuki;Guilherme;Keidi;;
 FN:Guilherme Keidi Suzuki
-ORG:Cuoncient
-TITLE:CEO e desenvolvedor fullstack
+TITLE:Desenvolvedor fullstack focado em IA
+EMAIL;TYPE=INTERNET:guikeidi@gmail.com
 TEL;TYPE=CELL,VOICE:+5511933528251
 URL:https://suzuki.cuoncient.com/
 X-SOCIALPROFILE;TYPE=github:https://github.com/yugksuzuki
