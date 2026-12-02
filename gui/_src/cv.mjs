@@ -45,7 +45,7 @@ const T = {
       ['Competências', 'Arquitetura de sistemas, e-commerce, gateways de pagamento, modelagem de banco de dados, documentação de APIs, segurança e otimização de aplicações'],
     ],
     exp: [
-      { emp: 'Desenvolvimento próprio', cargo: 'Desenvolvedor fullstack autônomo · clientes no Brasil e nos EUA', data: '2024 – atual', itens: [
+      { emp: 'Desenvolvimento próprio', cargo: 'Desenvolvedor fullstack autônomo · clientes no Brasil e nos EUA', data: '2022 – atual', itens: [
         'Sites, sistemas e lojas em código próprio: vitrine B2B integrada ao Shopify, site de empresa de reparo de caminhões nos EUA, HQ interativa de uma editora e plataforma de japonês com OAuth e transcrição por API.',
         'Art 7 Epoxy (EUA, 2026): SEO local com páginas por cidade, Google Ads e Local Services Ads, blog automatizado com IA e calculadora de orçamento integrada ao HubSpot.',
         'Automações e agentes de IA em produção (n8n, Claude, Supabase): relatórios, chatbot no WhatsApp, painel de notas fiscais e base de conhecimento.',
@@ -95,7 +95,7 @@ const T = {
       ['Skills', 'Systems architecture, e-commerce, payment gateways, database modeling, API documentation, application security and optimization'],
     ],
     exp: [
-      { emp: 'Independent development', cargo: 'Freelance full-stack developer · clients in Brazil and the US', data: '2024 – present', itens: [
+      { emp: 'Independent development', cargo: 'Freelance full-stack developer · clients in Brazil and the US', data: '2022 – present', itens: [
         'Websites, systems and stores in custom code: a B2B storefront integrated with Shopify, the site of a US truck repair company, a publisher\'s interactive comic and a Japanese-learning platform with OAuth and API transcription.',
         'Art 7 Epoxy (US, 2026): local SEO with city pages, Google Ads and Local Services Ads, an AI-automated blog and a quote calculator integrated with HubSpot.',
         'Automations and AI agents in production (n8n, Claude, Supabase): reports, a WhatsApp chatbot, an invoice dashboard and a knowledge base.',
