@@ -141,6 +141,19 @@
     transition: background-color .3s, color .3s, border-color .3s, box-shadow .3s; white-space: nowrap; cursor: pointer;
   }
   .btn--sm { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  /* currículo em PDF: o botão abre as duas versões (2 páginas e completo) */
+  .pdfs { position: relative; display: inline-block; }
+  .pdfs > summary { list-style: none; }
+  .pdfs > summary::-webkit-details-marker { display: none; }
+  .pdfs[open] > summary { border-color: var(--color-ao-claro); color: var(--color-branco); }
+  .pdfs__menu { position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; display: grid; gap: 2px; min-width: 268px; padding: 6px;
+    border: 1px solid var(--color-linha-forte); border-radius: 16px; background: var(--color-sumi);
+    box-shadow: 0 18px 40px -18px var(--veu-sombra); }
+  .pdfs--bar .pdfs__menu { left: auto; right: 0; }
+  .pdfs__op { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 0 14px;
+    border-radius: 11px; color: var(--color-papel); text-decoration: none; font-weight: 560; font-size: 15px; }
+  .pdfs__op small { color: var(--color-gin); font-size: 13px; font-weight: 450; white-space: nowrap; }
+  .pdfs__op:hover, .pdfs__op:focus-visible { background: var(--veu-ao-forte); color: var(--color-branco); }
   .btn--solid { background: var(--color-papel); color: var(--color-sumi); }
   .btn--solid:hover { background: var(--color-branco); box-shadow: 0 12px 30px -14px var(--veu-sombra); }
   .btn--solid:active { background: var(--color-nevoa); }
