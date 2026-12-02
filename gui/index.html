@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://suzuki.cuoncient.com/">
 <meta property="og:title" content="Currículo de Guilherme Keidi Suzuki">
 <meta property="og:description" content="Desenvolvedor fullstack e CEO da Cuoncient. Aplicativos, agentes de IA, automação de processos e vídeo com IA, com resultados documentados.">
-<meta property="og:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612020906">
+<meta property="og:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612020916">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Guilherme Keidi Suzuki, 鈴木 恵二, currículo">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Currículo de Guilherme Keidi Suzuki">
 <meta name="twitter:description" content="Desenvolvedor fullstack e CEO da Cuoncient. Aplicativos, agentes de IA, automação de processos e vídeo com IA, com resultados documentados.">
-<meta name="twitter:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612020906">
+<meta name="twitter:image" content="https://suzuki.cuoncient.com/gui/og.png?v=202612020916">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/gui/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/gui/app/apple-touch-icon.png">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link crossorigin href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/gui/gui.css?v=202612020906">
+<link rel="stylesheet" href="/gui/gui.css?v=202612020916">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">
 {
@@ -80,9 +80,9 @@
     <nav class="bar__nav" aria-label="Seções" data-en-label="Sections" data-tec="IntersectionObserver + GSAP: o traço segue a seção" data-en-tec="IntersectionObserver + GSAP: the underline follows the section">
       <a href="#perfil"><span class="roll" data-en="Profile">Perfil</span></a>
       <a href="#orquestra"><span class="roll" data-en="Orchestration">Orquestração</span></a>
+      <a href="#ia"><span class="roll" data-en="AI agents">Agentes de IA</span></a>
       <a href="#video"><span class="roll" data-en="AI video">Vídeo com IA</span></a>
       <a href="#apps"><span class="roll" data-en="Apps">Aplicativos</span></a>
-      <a href="#ia"><span class="roll" data-en="Agents">Agentes</span></a>
       <a href="#trajetoria"><span class="roll" data-en="Experience">Experiência</span></a>
       <a href="#stack"><span class="roll" data-en="Skills">Competências</span></a>
       <span class="bar__ind" aria-hidden="true"></span>
@@ -248,171 +248,10 @@
       <li><b data-en="In-house skills">Skills próprias</b><span data-en="Processes validated with clients turned into Claude skills: web stack, landing page from Instagram, consolidated proposal, lesson generator and lesson slide decks.">Processos validados em cliente viraram skills do Claude: stack web, landing page a partir do Instagram, proposta consolidada, gerador de aulas e montagem de aulas em slides.</span></li>
       <li><b data-en="Versioned prompts">Prompts versionados</b><span data-en="Visual bible with tested prompt blocks, one prompt per shot, a 14-rule validator for the blog engine. Everything lives in the repository, next to the code.">Bíblia visual com blocos de prompt testados, um prompt por plano, validador de 14 regras no motor do blog. Tudo fica no repositório, junto do código.</span></li>
       <li><b data-en="Databases and memory">Bancos de dados e memória</b><span data-en="Supabase with pgvector and RLS, Turso and Cloudflare D1 in the quiz, Firebase in the store. The Obsidian vault, versioned on GitHub, is the memory shared by the agents.">Supabase com pgvector e RLS, Turso e Cloudflare D1 no quiz, Firebase na loja. O cofre do Obsidian, versionado no GitHub, é a memória compartilhada pelos agentes.</span></li>
-      <li><b data-en="Virtual machines and isolated runs">Máquinas virtuais e execução isolada</b><span data-en="Ephemeral GitHub Actions runners render video and build APKs; cloud Claude Code sessions work in isolated environments; a local workstation with a 12 GB GPU runs the open video models.">Runners efêmeros do GitHub Actions renderizam vídeo e compilam APK; sessões do Claude Code em nuvem trabalham em ambiente isolado; uma estação local com GPU de 12 GB roda os modelos abertos de vídeo.</span></li>
+      <li><b data-en="Virtual machines and isolated runs">Máquinas virtuais e execução isolada</b><span data-en="Ephemeral GitHub Actions runners render video and build APKs; cloud Claude Code sessions work in isolated environments; a local workstation with a 12 GB GPU runs the open video models; client systems run on Kubernetes when the client's infrastructure requires it.">Runners efêmeros do GitHub Actions renderizam vídeo e compilam APK; sessões do Claude Code em nuvem trabalham em ambiente isolado; uma estação local com GPU de 12 GB roda os modelos abertos de vídeo; sistemas de cliente rodam em Kubernetes quando a infraestrutura dele exige.</span></li>
       <li><b>Open source</b><span data-en="Hermes Agent, WanGP, MiniMax H3, Blender, ffmpeg, kuromoji, Three.js and GSAP, chosen to keep the running cost near zero.">Hermes Agent, WanGP, MiniMax H3, Blender, ffmpeg, kuromoji, Three.js e GSAP, escolhidos para manter o custo de operação perto de zero.</span></li>
     </ul>
     <p class="nota" data-en="The orchestrator keeps growing: each new flow only enters this page once it runs on a real case.">O orquestrador está em expansão: cada fluxo novo só entra nesta página quando roda em um caso real.</p>
-  </div>
-</section>
-
-<!-- ================= VÍDEO COM IA ================= -->
-<section class="sec sec--video" id="video" aria-labelledby="video-t">
-  <div class="shell">
-    <div class="sec__head">
-      <h2 class="sec__t" id="video-t" data-en="Video, cinema and creatives with AI">Vídeo, cinema e criativos com IA</h2>
-      <p class="sec__lead" data-en="Vertical series and soap-opera-style dramas, short films, ads and reels, from script to final cut: keyframes, animation with video models, 3D previsualization, sound and finishing. Each stage has a defined tool and leaves a record in the repository.">Séries verticais e novelas, curtas, anúncios e reels, do roteiro à montagem final: quadros-chave, animação com modelos de vídeo, previsualização em 3D, som e finalização. Cada etapa tem ferramenta definida e deixa registro no repositório.</p>
-    </div>
-
-    <ul class="camadas camadas--formatos">
-      <li><b data-en="Vertical series and soap operas">Séries verticais e novelas</b><span data-en="9:16 dramas with character sheets, sets, storyboard and scene-by-scene animation; AI shots blended with live footage where shooting is hard.">Dramas em 9:16 com fichas de personagem, cenários, storyboard e animação cena a cena; planos de IA mesclados com gravação real onde filmar é difícil.</span></li>
-      <li><b data-en="Short films and cinematic scenes">Curtas e cenas de cinema</b><span data-en="Premium thriller look: teal and orange, sodium and tungsten light, anamorphic flare and 35 mm grain, kept consistent across every shot.">Visual de thriller premium: teal e laranja, luz de sódio e tungstênio, flare anamórfico e grão de 35 mm, iguais em todos os planos.</span></li>
-      <li><b data-en="Ads and creatives">Anúncios e criativos</b><span data-en="Videos rendered by code in 9:16 and 4:5 from a request, images generated with reference and edits ready for Meta Ads.">Vídeos renderizados por código em 9:16 e 4:5 a partir de um pedido, imagens geradas com referência e edição pronta para o Meta Ads.</span></li>
-      <li><b data-en="Event reels">Reels de eventos</b><span data-en="Phone takes edited by script: beat-synced cuts, transitions, logo opening and closing, and a royalty-free synthesized soundtrack.">Tomadas de celular editadas por script: cortes no tempo da batida, transições, abertura e fechamento com a marca e trilha sintetizada livre de direitos.</span></li>
-    </ul>
-    <ul class="chips chips--video" aria-label="Ferramentas criativas" data-en-label="Creative tools"><li>Google Flow</li><li>Veo 3.1</li><li>Nano Banana</li><li>Higgsfield</li><li>MAGI-2</li><li>Kling 3.0</li><li>Seedance 2.5</li><li>MiniMax H3</li><li>WanGP</li><li>Dola</li><li>Blender</li><li>ElevenLabs</li><li>ffmpeg</li><li>HyperFrames</li><li>CapCut Pro</li></ul>
-
-    <div class="mesa" aria-hidden="true" data-tec="GSAP ScrollTrigger: o cursor percorre a montagem com a rolagem" data-en-tec="GSAP ScrollTrigger: the playhead follows the scroll">
-      <div class="mesa__regua"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
-      <div class="mesa__f"><span class="mesa__rot" data-en="Text">Texto</span><div class="mesa__t"><b class="mesa__b" style="grid-column:1/2" data-e="1" data-en="Visual bible">Bíblia visual</b></div></div>
-      <div class="mesa__f"><span class="mesa__rot" data-en="Image">Imagem</span><div class="mesa__t"><b class="mesa__b" style="grid-column:2/3" data-e="2">Nano Banana</b></div></div>
-      <div class="mesa__f"><span class="mesa__rot">3D</span><div class="mesa__t"><b class="mesa__b" style="grid-column:3/4" data-e="3">Blender</b><b class="mesa__b mesa__b--fino" style="grid-column:6/7" data-e="6" data-en="Compositing">Composição</b></div></div>
-      <div class="mesa__f"><span class="mesa__rot" data-en="Video">Vídeo</span><div class="mesa__t"><b class="mesa__b" style="grid-column:4/5" data-e="4">MAGI-2 · Seedance</b><b class="mesa__b" style="grid-column:6/7" data-e="6" data-en="Edit">Montagem</b></div></div>
-      <div class="mesa__f"><span class="mesa__rot" data-en="Audio">Áudio</span><div class="mesa__t"><b class="mesa__b" style="grid-column:5/6" data-e="5">ElevenLabs</b><b class="mesa__b mesa__b--fino" style="grid-column:6/7" data-e="6">−16 LUFS</b></div></div>
-      <div class="mesa__f"><span class="mesa__rot" data-en="Color">Cor</span><div class="mesa__t"><b class="mesa__b" style="grid-column:6/7" data-e="6">ffmpeg</b></div></div>
-      <div class="mesa__area"><span class="mesa__cursor"></span></div>
-    </div>
-
-    <ol class="etapas">
-      <li class="etapa" data-e="1"><span class="etapa__n">01</span><h3 data-en="Script and visual bible">Roteiro e bíblia visual</h3><p data-en="The script becomes fixed image rules: vertical 9:16 format, lens per framing, light only from sources visible in the scene, palette and tested prompt blocks.">O roteiro vira regras fixas de imagem: formato vertical 9:16, lente por enquadramento, luz apenas de fontes visíveis na cena, paleta e blocos de prompt testados.</p><p class="etapa__f">Claude, Markdown</p></li>
-      <li class="etapa" data-e="2"><span class="etapa__n">02</span><h3 data-en="Keyframes">Quadros-chave</h3><p data-en="Each shot starts from an approved image, generated with the character's face and the key prop as references and then retextured in a realism pass.">Cada plano parte de uma imagem aprovada, gerada com o rosto do personagem e o objeto-símbolo como referência e depois retexturizada em um passe de realismo.</p><p class="etapa__f">Google Flow, Nano Banana, Higgsfield</p></li>
-      <li class="etapa" data-e="3"><span class="etapa__n">03</span><h3 data-en="3D previsualization">Previsualização em 3D</h3><p data-en="The street and the crossing are built in Blender to study camera, lens and the paths of the character and the car.">A rua e o cruzamento são montados no Blender para estudar câmera, lente e as trajetórias do personagem e do carro.</p><p class="etapa__f">Blender 4.3, Python</p></li>
-      <li class="etapa" data-e="4"><span class="etapa__n">04</span><h3 data-en="Animation">Animação</h3><p data-en="The approved keyframe is always the first frame of the video, which keeps the face and the set consistent. The model is chosen by comparing them on the same shot.">O quadro aprovado é sempre o primeiro quadro do vídeo, o que mantém rosto e cenário. O modelo é escolhido por comparação no mesmo plano.</p><p class="etapa__f">MAGI-2, Seedance 2.5, Kling 3.0, MiniMax H3</p></li>
-      <li class="etapa" data-e="5"><span class="etapa__n">05</span><h3 data-en="Sound">Som</h3><p data-en="The model's audio is only a guide. Sound effects come with four options per shot, normalized to −16 LUFS, plus a generated instrumental score.">O áudio do modelo serve apenas de guia. Os efeitos têm quatro opções por plano, normalizadas em −16 LUFS, e a trilha instrumental é gerada.</p><p class="etapa__f" data-en="ElevenLabs, licensed catalog">ElevenLabs, catálogo licenciado</p></li>
-      <li class="etapa" data-e="6"><span class="etapa__n">06</span><h3 data-en="Finishing and edit">Finalização e montagem</h3><p data-en="The same color correction, grain and handheld shake on every clip, applied once over the whole edit; compositing in Blender where generation falls short.">A mesma correção de cor, o mesmo grão e a mesma tremida de câmera em todos os clipes, aplicados uma vez sobre a montagem inteira; composição no Blender onde a geração não resolve.</p><p class="etapa__f">ffmpeg, Blender, Python</p></li>
-    </ol>
-
-    <h3 class="sub" data-en="Video models in use">Modelos de vídeo em uso</h3>
-    <table class="modelos" data-tec="GSAP ScrambleText" data-en-tec="GSAP ScrambleText">
-      <thead><tr><th scope="col" data-en="Model">Modelo</th><th scope="col" data-en="Where it runs">Onde roda</th><th scope="col" data-en="Use in production">Uso na produção</th></tr></thead>
-      <tbody>
-        <tr class="is-escolhido"><th scope="row"><span class="modelo__n">MAGI-2</span></th><td>Higgsfield</td><td><span class="modelo__uso" data-en="Chosen on November 26, 2026 after comparing it with Kling 3.0 pro, Seedance 2.5 Flash and Seedance 2.5 on the same shot. 12.5 credits per 5 s at 1080p.">Escolhido em 26/11/2026 após comparação com Kling 3.0 pro, Seedance 2.5 Flash e Seedance 2.5 no mesmo plano. 12,5 créditos por 5 s em 1080p.</span></td></tr>
-        <tr><th scope="row"><span class="modelo__n">Seedance 2.5</span></th><td>Higgsfield</td><td><span class="modelo__uso" data-en="Shots in the revised edit of the opening scene.">Tomadas da montagem revisada da cena de abertura.</span></td></tr>
-        <tr><th scope="row"><span class="modelo__n">Kling 3.0 pro</span></th><td>Higgsfield</td><td><span class="modelo__uso" data-en="Alternative for texture; accepts a first and a last frame for controlled lighting transitions.">Alternativa para textura; aceita quadro inicial e final para transições de luz controladas.</span></td></tr>
-        <tr><th scope="row"><span class="modelo__n">Veo 3.1</span></th><td>Google Flow</td><td><span class="modelo__uso" data-en="First animation tests of the opening scene.">Primeiros testes de animação da cena de abertura.</span></td></tr>
-        <tr><th scope="row"><span class="modelo__n">MiniMax H3</span></th><td data-en="Local: WanGP on an RTX 3060 with 12 GB">Local: WanGP em uma RTX 3060 de 12 GB</td><td><span class="modelo__uso" data-en="A 5.2 s shot at 480×832 generated in 5 min 39 s, with no per-generation cost.">Plano de 5,2 s em 480×832 gerado em 5 min 39 s, sem custo por geração.</span></td></tr>
-      </tbody>
-    </table>
-
-    <h3 class="sub sub--video" data-en="Productions and tools">Produções e ferramentas</h3>
-    <ol class="sistemas sistemas--video">
-      <li class="sis">
-        <h4 class="sis__h"><button type="button" class="sis__btn" aria-expanded="false" aria-controls="sis-v1">
-          <span class="sis__nome" data-en="Vertical series, opening scene">Série vertical, cena de abertura</span>
-          <span class="sis__cli" data-en="In-house project, title kept confidential">Projeto próprio, título em sigilo</span>
-          <span class="sis__mais"><span class="sis__mais-t" data-en="How it works">Como funciona</span><i aria-hidden="true"></i></span>
-        </button></h4>
-        <p class="sis__o" data-en="Opening scene of a 9:16 vertical series, from script to edit with sound, generated with AI and previsualized in 3D.">Cena de abertura de uma série vertical em 9:16, do roteiro à montagem com som, gerada com IA e previsualizada em 3D.</p>
-        <p class="sis__prova" data-en="Revised edit of 31.67 s at 1080×1920, 24 fps, stereo sound. Four video models were compared on the same shot before animating.">Montagem revisada de 31,67 s em 1080×1920, 24 fps, com som estéreo. Quatro modelos de vídeo foram comparados no mesmo plano antes da animação.</p>
-        <div class="sis__det" id="sis-v1" hidden>
-          <p data-en="A visual bible sets lens, light, palette and prompt formulas for every shot. Keyframes come from Nano Banana with the face and the glasses as references. In Blender, the street and the crossing became 3D scenes to study camera and paths, and the shop window was composited with masks that keep the reflection of the glasses. Sound effects come from ElevenLabs and a licensed catalog, and every clip gets the same color.">Uma bíblia visual define lente, luz, paleta e fórmulas de prompt para todos os planos. Os quadros-chave saem do Nano Banana com o rosto e os óculos como referência. No Blender, a rua e o cruzamento viraram cenas 3D para o estudo de câmera e trajetórias, e a vitrine foi composta com máscaras que preservam o reflexo dos óculos. Os efeitos vêm do ElevenLabs e de um catálogo licenciado, e todos os clipes recebem a mesma cor.</p>
-          <ul class="chips"><li>Google Flow</li><li>Nano Banana</li><li>Higgsfield</li><li>Seedance 2.5</li><li>MAGI-2</li><li>Blender 4.3</li><li>ElevenLabs</li><li>ffmpeg</li></ul>
-        </div>
-      </li>
-      <li class="sis">
-        <h4 class="sis__h"><button type="button" class="sis__btn" aria-expanded="false" aria-controls="sis-v2">
-          <span class="sis__nome" data-en="Shot-by-shot video orchestrator">Orquestrador de vídeo por plano</span>
-          <span class="sis__cli" data-en="Cuoncient, series production">Cuoncient, produção da série</span>
-          <span class="sis__mais"><span class="sis__mais-t" data-en="How it works">Como funciona</span><i aria-hidden="true"></i></span>
-        </button></h4>
-        <p class="sis__o" data-en="One command per shot: it sends the keyframe and the prompt to the video model, replaces the sound and applies the series finishing.">Um comando por plano: envia o quadro-chave e o prompt ao modelo de vídeo, substitui o som e aplica a finalização da série.</p>
-        <p class="sis__prova" data-en="The edit joins the raw clips and applies the finishing only once, so the handheld shake and the grain run continuously across the cuts.">A montagem une os vídeos brutos e aplica a finalização uma única vez, para que a tremida de câmera e o grão sigam contínuos sobre os cortes.</p>
-        <div class="sis__det" id="sis-v2" hidden>
-          <p data-en="PowerShell and Python scripts call the Higgsfield command line with a first frame and, when there is one, a last frame. The model's sound is discarded and replaced by ElevenLabs effects normalized to −16 LUFS. Color, grain and vignette are applied in batch with ffmpeg, and a manifest with the SHA-256 of every file records the production.">Scripts em PowerShell e Python chamam a linha de comando do Higgsfield com o quadro inicial e, quando existe, o quadro final. O som do modelo é descartado e substituído por efeitos do ElevenLabs normalizados em −16 LUFS. Cor, grão e vinheta são aplicados em lote com ffmpeg, e um manifesto com o SHA-256 de cada arquivo registra a produção.</p>
-          <ul class="chips"><li>Higgsfield CLI</li><li>PowerShell</li><li>Python</li><li>ffmpeg</li><li>ElevenLabs</li><li>Claude Code</li><li>Codex</li></ul>
-        </div>
-      </li>
-      <li class="sis">
-        <h4 class="sis__h"><button type="button" class="sis__btn" aria-expanded="false" aria-controls="sis-v3">
-          <span class="sis__nome" data-en="Local video generation">Geração de vídeo local</span>
-          <span class="sis__cli" data-en="Cuoncient, in-house workstation">Cuoncient, estação própria</span>
-          <span class="sis__mais"><span class="sis__mais-t" data-en="How it works">Como funciona</span><i aria-hidden="true"></i></span>
-        </button></h4>
-        <p class="sis__o" data-en="Open video models running on my own machine, with no per-generation cost.">Modelos abertos de vídeo executados na própria máquina, sem custo por geração.</p>
-        <p class="sis__prova" data-en="On an RTX 3060 with 12 GB, a 5.2 s shot at 480×832 took 5 min 39 s with MiniMax H3.">Em uma RTX 3060 de 12 GB, um plano de 5,2 s em 480×832 levou 5 min 39 s com o MiniMax H3.</p>
-        <div class="sis__det" id="sis-v3" hidden>
-          <p data-en="WanGP with the 20-billion-parameter MiniMax H3 (pruned version), starting from the keyframe or from crops of the character sheet (face, body and glasses). The draft comes out at 480p and the final repeats the same seed at 720p, with a face refiner and the FlashVSR upscaler. A smartphone-camera treatment in ffmpeg (grain, lifted blacks, 1 px chromatic aberration) finishes the shot.">WanGP com o MiniMax H3 de 20 bilhões de parâmetros (versão reduzida), a partir do quadro-chave ou de recortes da ficha do personagem (rosto, corpo e óculos). O rascunho sai em 480p e a versão final repete a mesma seed em 720p, com refinador de rosto e o upscaler FlashVSR. Um tratamento de câmera de celular em ffmpeg (grão, preto levantado, aberração cromática de 1 px) finaliza o plano.</p>
-          <ul class="chips"><li>WanGP</li><li>MiniMax H3</li><li>FlashVSR</li><li>ffmpeg</li></ul>
-        </div>
-      </li>
-    </ol>
-    <p class="nota" data-en="Also on this page: the &lt;a href=&quot;#ia&quot;&gt;BR Oxigênio video engine&lt;/a&gt;, which renders finished videos in 9:16 and 4:5 from a webhook, and the &lt;a href=&quot;#contato&quot;&gt;21-second video of this résumé&lt;/a&gt;, rendered from HTML with HyperFrames.">Também nesta página: o <a href="#ia">motor de vídeo da BR Oxigênio</a>, que renderiza vídeos finalizados em 9:16 e 4:5 a partir de um webhook, e o <a href="#contato">vídeo de 21 segundos deste currículo</a>, renderizado a partir de HTML com HyperFrames.</p>
-  </div>
-</section>
-
-<!-- ================= APPS ================= -->
-<section class="sec sec--apps" id="apps" aria-labelledby="apps-t">
-  <div class="shell">
-    <div class="sec__head">
-      <h2 class="sec__t" id="apps-t" data-en="Applications" data-tec="GSAP SplitText: letras abrem no eixo de largura" data-en-tec="GSAP SplitText: letters open on the width axis">Aplicativos desenvolvidos</h2>
-      <p class="sec__lead" data-en="Apps published on the App Store and Google Play, and APKs distributed directly to teams on Android. Each entry shows the app's registered identifier.">Aplicativos publicados na App Store e no Google Play e APKs distribuídos diretamente a equipes em Android. Cada item traz o identificador de registro do aplicativo.</p>
-    </div>
-    <div class="apps">
-      <p class="apps__palco" aria-hidden="true" data-tec="GSAP ScrambleText + IntersectionObserver" data-en-tec="GSAP ScrambleText + IntersectionObserver"><span class="js-app-id">br.com.brazukaclubapp</span></p>
-      <ol class="apps__lista">
-        <li class="app" data-id="br.com.brazukaclubapp">
-          <h3 class="app__nome">Brazuka Club Book</h3>
-          <p class="app__onde" data-en="iOS and Android, App Store and Google Play">iOS e Android, App Store e Google Play</p>
-          <p class="app__o" data-en="Business directory for the Brazilian community abroad: grocery stores, bakeries, pharmacies, gyms and clinics that serve customers in Portuguese, with hours, address and contact details for each.">Guia de negócios para a comunidade brasileira no exterior: mercados, padarias, farmácias, academias e clínicas com atendimento em português, com horário, endereço e contato de cada estabelecimento.</p>
-          <p class="app__x" data-en="More than 130 categories. Client: Brazuka Club LLC, USA. Version 1.0.22 on the App Store (December 2024).">Mais de 130 categorias. Cliente: Brazuka Club LLC, EUA. Versão 1.0.22 na App Store (dezembro de 2024).</p>
-          <p class="app__rodape"><code class="app__id">br.com.brazukaclubapp</code></p>
-        </li>
-        <li class="app" data-id="com.cuoncient.centerpainel">
-          <h3 class="app__nome">Center Painel</h3>
-          <p class="app__onde" data-en="Android APK and installable web app">APK Android e aplicativo web instalável</p>
-          <p class="app__o" data-en="Operations app for the store: counter sales with a barcode scanner, order queue, courier module and consumer e-invoice issuance. Customers order through a second app installed from the browser.">Aplicativo operacional da loja: venda no balcão com leitor de código de barras, fila de pedidos, módulo do entregador e emissão de NFC-e. Os clientes fazem pedidos por um segundo aplicativo, instalado pelo navegador.</p>
-          <p class="app__x" data-en="APK built by GitHub Actions on every release (Trusted Web Activity). Next.js 16, Firebase and Focus NFe. Client: Center Conveniência, PR.">APK gerado pelo GitHub Actions a cada versão (Trusted Web Activity). Next.js 16, Firebase e Focus NFe. Cliente: Center Conveniência, PR.</p>
-          <p class="app__rodape"><code class="app__id">com.cuoncient.centerpainel</code> <a class="app__url" href="https://loja.cuoncient.com" target="_blank" rel="noopener">loja.cuoncient.com</a></p>
-          <div class="app__sig app__sig--center" aria-hidden="true"><span>NFC-e</span><span data-en="authorized">autorizada</span></div>
-        </li>
-        <li class="app" data-id="marketplace.couponlandia.com">
-          <h3 class="app__nome">Couponlandia</h3>
-          <p class="app__onde" data-en="Web app">Aplicativo web</p>
-          <p class="app__o" data-en="A deals marketplace in South Florida, with Brazilian products, local vendors and daily coupons in the VIP area.">Marketplace de ofertas do sul da Flórida, com produtos brasileiros, lojistas locais e cupons diários na área VIP.</p>
-          <p class="app__x" data-en="Runs on the phone as an app. VIP area in English, Portuguese and Spanish. Built in 2024.">Funciona no celular como aplicativo. Área VIP em inglês, português e espanhol. Desenvolvido em 2024.</p>
-          <p class="app__rodape"><code class="app__id">marketplace.couponlandia.com</code> <a class="app__url" href="https://marketplace.couponlandia.com" target="_blank" rel="noopener">couponlandia.com</a></p>
-        </li>
-        <li class="app" data-id="jpcourse.cuoncient.com">
-          <h3 class="app__nome">Kashi</h3>
-          <p class="app__onde" data-en="Installable app with offline use and student accounts">Aplicativo instalável com uso offline e contas de aluno</p>
-          <p class="app__o" data-en="App for learning Japanese through songs, with automatic furigana, translation and lyrics synced to the video.">Aplicativo para o estudo de japonês por meio de músicas, com furigana automático, tradução e letra sincronizada com o vídeo.</p>
-          <p class="app__x" data-en="Sign-in with OAuth and one notebook per student, song and video search on YouTube, lyrics transcribed through an API and flashcards in three decks (characters, words and phrases) by JLPT level. A Cuoncient product. 36 automated tests. Supabase, Three.js, GSAP and kuromoji.">Login com OAuth e um caderno por aluno, busca de música e vídeo no YouTube, letra transcrita por API e flashcards em três baralhos (caracteres, palavras e frases) por nível do JLPT. Produto da Cuoncient. 36 testes automatizados. Supabase, Three.js, GSAP e kuromoji.</p>
-          <p class="app__rodape"><code class="app__id">jpcourse.cuoncient.com</code> <a class="app__url" href="https://jpcourse.cuoncient.com" target="_blank" rel="noopener">jpcourse.cuoncient.com</a></p>
-          <div class="app__sig app__sig--kashi" aria-hidden="true" lang="ja"><ruby>歌詞<rt>かし</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ</div>
-        </li>
-        <li class="app" data-id="quiz-na-area">
-          <h3 class="app__nome">Quiz na Área</h3>
-          <p class="app__onde" data-en="Live game for events, Força Jovem Universal">Jogo ao vivo para eventos, Força Jovem Universal</p>
-          <p class="app__o" data-en="Live quiz with three synchronized screens: the admin releases questions, an LED panel broadcasts the match and players answer on their own phones, joining by QR code.">Quiz ao vivo com três telas sincronizadas: a administração libera as perguntas, o painel de LED transmite a partida e os jogadores respondem no próprio celular, entrando por QR Code.</p>
-          <p class="app__x" data-en="Six game modes (Live, Custom, Every player, All for one, Arena and X1), question decks with 1,061 Bible questions built in, automated tests and a load test that checks the scoreboard. Serverless on Vercel with Turso, or Cloudflare D1.">Seis modos de jogo (Live, Customizado, Cada um por si, Todos por um, Arena e X1), decks de perguntas com 1.061 perguntas bíblicas incluídas, testes automatizados e teste de carga que confere o placar. Servidor na Vercel com Turso, ou Cloudflare D1.</p>
-          <p class="app__rodape"><code class="app__id">quiz-na-area</code> <a class="app__url" href="https://quiz-gray-five.vercel.app" target="_blank" rel="noopener">quiz-gray-five.vercel.app</a></p>
-          <div class="app__sig app__sig--quiz" aria-hidden="true"><span>X1</span><span>10 pts</span></div>
-        </li>
-        <li class="app" data-id="supera-fju">
-          <h3 class="app__nome">SUPERA</h3>
-          <p class="app__onde" data-en="Installable app, internal use of Força Jovem Universal">Aplicativo instalável, uso interno da Força Jovem Universal</p>
-          <p class="app__o" data-en="Follow-up of each young person in the SUPERA program: contact, reply, class attendance, hand-off to the group leader and dated notes with author. It replaced an HTML file that was merged over WhatsApp.">Acompanhamento de cada jovem do SUPERA: contato, resposta, frequência nas aulas, repasse ao líder do grupo e observações com data e autor. Substituiu um arquivo HTML que era juntado pelo WhatsApp.</p>
-          <p class="app__x" data-en="Volunteers see only their own young people; admins follow the panel by owner and by class and export the original spreadsheet. React, Supabase with RLS and Realtime, an Edge Function for access, Three.js and GSAP on the login.">Voluntário vê só os seus jovens; a coordenação acompanha o painel por responsável e por aula e baixa a planilha no formato original. React, Supabase com RLS e Realtime, Edge Function de acessos, Three.js e GSAP no login.</p>
-          <p class="app__rodape"><code class="app__id">supera-fju</code></p>
-        </li>
-        <li class="app" data-id="github.com/yugksuzuki/insmatch">
-          <h3 class="app__nome">YourFace</h3>
-          <p class="app__onde" data-en="Shopify app prototype">Protótipo de aplicativo para Shopify</p>
-          <p class="app__o" data-en="Recommends a store's products based on images the user saved on Instagram or Pinterest, using visual similarity.">Recomenda produtos de uma loja com base nas imagens salvas pelo usuário no Instagram ou no Pinterest, por similaridade visual.</p>
-          <p class="app__x" data-en="Image embeddings with CLIP, vector search in Pinecone and an app embedded in Shopify. Node and Express, 2025.">Embeddings de imagem com CLIP, busca vetorial no Pinecone e aplicativo incorporado à Shopify. Node e Express, 2025.</p>
-          <p class="app__rodape"><code class="app__id">github.com/yugksuzuki/insmatch</code></p>
-        </li>
-      </ol>
-    </div>
   </div>
 </section>
 
@@ -420,8 +259,8 @@
 <section class="sec sec--ia" id="ia" aria-labelledby="ia-t">
   <div class="shell">
     <div class="sec__head">
-      <h2 class="sec__t" id="ia-t" data-en="AI agents and automations">Agentes e automações com IA</h2>
-      <p class="sec__lead" data-en="Systems in production for clients. Each entry details the architecture and running cost.">Sistemas em produção para clientes. Cada item detalha a arquitetura e o custo de operação.</p>
+      <h2 class="sec__t" id="ia-t" data-en="AI agents in production">Agentes de IA em produção</h2>
+      <p class="sec__lead" data-en="15 systems running for clients and for the operation, 7 of them AI agents that decide and carry out steps on their own: they write, review, route, look up and file. Each entry details the architecture, where a person approves and the running cost.">15 sistemas rodando para clientes e para a operação, 7 deles agentes de IA que decidem e executam etapas sozinhos: escrevem, revisam, encaminham, consultam e registram. Cada item detalha a arquitetura, onde uma pessoa aprova e o custo de operação.</p>
     </div>
 
     <h3 class="sub" data-en="Agent patterns in use">Padrões de agente aplicados</h3>
@@ -638,6 +477,167 @@
   </div>
 </section>
 
+<!-- ================= VÍDEO COM IA ================= -->
+<section class="sec sec--video" id="video" aria-labelledby="video-t">
+  <div class="shell">
+    <div class="sec__head">
+      <h2 class="sec__t" id="video-t" data-en="Video, cinema and creatives with AI">Vídeo, cinema e criativos com IA</h2>
+      <p class="sec__lead" data-en="Vertical series and soap-opera-style dramas, short films, ads and reels, from script to final cut: keyframes, animation with video models, 3D previsualization, sound and finishing. Each stage has a defined tool and leaves a record in the repository.">Séries verticais e novelas, curtas, anúncios e reels, do roteiro à montagem final: quadros-chave, animação com modelos de vídeo, previsualização em 3D, som e finalização. Cada etapa tem ferramenta definida e deixa registro no repositório.</p>
+    </div>
+
+    <ul class="camadas camadas--formatos">
+      <li><b data-en="Vertical series and soap operas">Séries verticais e novelas</b><span data-en="9:16 dramas with character sheets, sets, storyboard and scene-by-scene animation; AI shots blended with live footage where shooting is hard.">Dramas em 9:16 com fichas de personagem, cenários, storyboard e animação cena a cena; planos de IA mesclados com gravação real onde filmar é difícil.</span></li>
+      <li><b data-en="Short films and cinematic scenes">Curtas e cenas de cinema</b><span data-en="Premium thriller look: teal and orange, sodium and tungsten light, anamorphic flare and 35 mm grain, kept consistent across every shot.">Visual de thriller premium: teal e laranja, luz de sódio e tungstênio, flare anamórfico e grão de 35 mm, iguais em todos os planos.</span></li>
+      <li><b data-en="Ads and creatives">Anúncios e criativos</b><span data-en="Videos rendered by code in 9:16 and 4:5 from a request, images generated with reference and edits ready for Meta Ads.">Vídeos renderizados por código em 9:16 e 4:5 a partir de um pedido, imagens geradas com referência e edição pronta para o Meta Ads.</span></li>
+      <li><b data-en="Event reels">Reels de eventos</b><span data-en="Phone takes edited by script: beat-synced cuts, transitions, logo opening and closing, and a royalty-free synthesized soundtrack.">Tomadas de celular editadas por script: cortes no tempo da batida, transições, abertura e fechamento com a marca e trilha sintetizada livre de direitos.</span></li>
+    </ul>
+    <ul class="chips chips--video" aria-label="Ferramentas criativas" data-en-label="Creative tools"><li>Google Flow</li><li>Veo 3.1</li><li>Nano Banana</li><li>Higgsfield</li><li>MAGI-2</li><li>Kling 3.0</li><li>Seedance 2.5</li><li>MiniMax H3</li><li>WanGP</li><li>Dola</li><li>Blender</li><li>ElevenLabs</li><li>ffmpeg</li><li>HyperFrames</li><li>CapCut Pro</li></ul>
+
+    <div class="mesa" aria-hidden="true" data-tec="GSAP ScrollTrigger: o cursor percorre a montagem com a rolagem" data-en-tec="GSAP ScrollTrigger: the playhead follows the scroll">
+      <div class="mesa__regua"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
+      <div class="mesa__f"><span class="mesa__rot" data-en="Text">Texto</span><div class="mesa__t"><b class="mesa__b" style="grid-column:1/2" data-e="1" data-en="Visual bible">Bíblia visual</b></div></div>
+      <div class="mesa__f"><span class="mesa__rot" data-en="Image">Imagem</span><div class="mesa__t"><b class="mesa__b" style="grid-column:2/3" data-e="2">Nano Banana</b></div></div>
+      <div class="mesa__f"><span class="mesa__rot">3D</span><div class="mesa__t"><b class="mesa__b" style="grid-column:3/4" data-e="3">Blender</b><b class="mesa__b mesa__b--fino" style="grid-column:6/7" data-e="6" data-en="Compositing">Composição</b></div></div>
+      <div class="mesa__f"><span class="mesa__rot" data-en="Video">Vídeo</span><div class="mesa__t"><b class="mesa__b" style="grid-column:4/5" data-e="4">MAGI-2 · Seedance</b><b class="mesa__b" style="grid-column:6/7" data-e="6" data-en="Edit">Montagem</b></div></div>
+      <div class="mesa__f"><span class="mesa__rot" data-en="Audio">Áudio</span><div class="mesa__t"><b class="mesa__b" style="grid-column:5/6" data-e="5">ElevenLabs</b><b class="mesa__b mesa__b--fino" style="grid-column:6/7" data-e="6">−16 LUFS</b></div></div>
+      <div class="mesa__f"><span class="mesa__rot" data-en="Color">Cor</span><div class="mesa__t"><b class="mesa__b" style="grid-column:6/7" data-e="6">ffmpeg</b></div></div>
+      <div class="mesa__area"><span class="mesa__cursor"></span></div>
+    </div>
+
+    <ol class="etapas">
+      <li class="etapa" data-e="1"><span class="etapa__n">01</span><h3 data-en="Script and visual bible">Roteiro e bíblia visual</h3><p data-en="The script becomes fixed image rules: vertical 9:16 format, lens per framing, light only from sources visible in the scene, palette and tested prompt blocks.">O roteiro vira regras fixas de imagem: formato vertical 9:16, lente por enquadramento, luz apenas de fontes visíveis na cena, paleta e blocos de prompt testados.</p><p class="etapa__f">Claude, Markdown</p></li>
+      <li class="etapa" data-e="2"><span class="etapa__n">02</span><h3 data-en="Keyframes">Quadros-chave</h3><p data-en="Each shot starts from an approved image, generated with the character's face and the key prop as references and then retextured in a realism pass.">Cada plano parte de uma imagem aprovada, gerada com o rosto do personagem e o objeto-símbolo como referência e depois retexturizada em um passe de realismo.</p><p class="etapa__f">Google Flow, Nano Banana, Higgsfield</p></li>
+      <li class="etapa" data-e="3"><span class="etapa__n">03</span><h3 data-en="3D previsualization">Previsualização em 3D</h3><p data-en="The street and the crossing are built in Blender to study camera, lens and the paths of the character and the car.">A rua e o cruzamento são montados no Blender para estudar câmera, lente e as trajetórias do personagem e do carro.</p><p class="etapa__f">Blender 4.3, Python</p></li>
+      <li class="etapa" data-e="4"><span class="etapa__n">04</span><h3 data-en="Animation">Animação</h3><p data-en="The approved keyframe is always the first frame of the video, which keeps the face and the set consistent. The model is chosen by comparing them on the same shot.">O quadro aprovado é sempre o primeiro quadro do vídeo, o que mantém rosto e cenário. O modelo é escolhido por comparação no mesmo plano.</p><p class="etapa__f">MAGI-2, Seedance 2.5, Kling 3.0, MiniMax H3</p></li>
+      <li class="etapa" data-e="5"><span class="etapa__n">05</span><h3 data-en="Sound">Som</h3><p data-en="The model's audio is only a guide. Sound effects come with four options per shot, normalized to −16 LUFS, plus a generated instrumental score.">O áudio do modelo serve apenas de guia. Os efeitos têm quatro opções por plano, normalizadas em −16 LUFS, e a trilha instrumental é gerada.</p><p class="etapa__f" data-en="ElevenLabs, licensed catalog">ElevenLabs, catálogo licenciado</p></li>
+      <li class="etapa" data-e="6"><span class="etapa__n">06</span><h3 data-en="Finishing and edit">Finalização e montagem</h3><p data-en="The same color correction, grain and handheld shake on every clip, applied once over the whole edit; compositing in Blender where generation falls short.">A mesma correção de cor, o mesmo grão e a mesma tremida de câmera em todos os clipes, aplicados uma vez sobre a montagem inteira; composição no Blender onde a geração não resolve.</p><p class="etapa__f">ffmpeg, Blender, Python</p></li>
+    </ol>
+
+    <h3 class="sub" data-en="Video models in use">Modelos de vídeo em uso</h3>
+    <table class="modelos" data-tec="GSAP ScrambleText" data-en-tec="GSAP ScrambleText">
+      <thead><tr><th scope="col" data-en="Model">Modelo</th><th scope="col" data-en="Where it runs">Onde roda</th><th scope="col" data-en="Use in production">Uso na produção</th></tr></thead>
+      <tbody>
+        <tr class="is-escolhido"><th scope="row"><span class="modelo__n">MAGI-2</span></th><td>Higgsfield</td><td><span class="modelo__uso" data-en="Chosen on November 26, 2026 after comparing it with Kling 3.0 pro, Seedance 2.5 Flash and Seedance 2.5 on the same shot. 12.5 credits per 5 s at 1080p.">Escolhido em 26/11/2026 após comparação com Kling 3.0 pro, Seedance 2.5 Flash e Seedance 2.5 no mesmo plano. 12,5 créditos por 5 s em 1080p.</span></td></tr>
+        <tr><th scope="row"><span class="modelo__n">Seedance 2.5</span></th><td>Higgsfield</td><td><span class="modelo__uso" data-en="Shots in the revised edit of the opening scene.">Tomadas da montagem revisada da cena de abertura.</span></td></tr>
+        <tr><th scope="row"><span class="modelo__n">Kling 3.0 pro</span></th><td>Higgsfield</td><td><span class="modelo__uso" data-en="Alternative for texture; accepts a first and a last frame for controlled lighting transitions.">Alternativa para textura; aceita quadro inicial e final para transições de luz controladas.</span></td></tr>
+        <tr><th scope="row"><span class="modelo__n">Veo 3.1</span></th><td>Google Flow</td><td><span class="modelo__uso" data-en="First animation tests of the opening scene.">Primeiros testes de animação da cena de abertura.</span></td></tr>
+        <tr><th scope="row"><span class="modelo__n">MiniMax H3</span></th><td data-en="Local: WanGP on an RTX 3060 with 12 GB">Local: WanGP em uma RTX 3060 de 12 GB</td><td><span class="modelo__uso" data-en="A 5.2 s shot at 480×832 generated in 5 min 39 s, with no per-generation cost.">Plano de 5,2 s em 480×832 gerado em 5 min 39 s, sem custo por geração.</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub sub--video" data-en="Productions and tools">Produções e ferramentas</h3>
+    <ol class="sistemas sistemas--video">
+      <li class="sis">
+        <h4 class="sis__h"><button type="button" class="sis__btn" aria-expanded="false" aria-controls="sis-v1">
+          <span class="sis__nome" data-en="Vertical series, opening scene">Série vertical, cena de abertura</span>
+          <span class="sis__cli" data-en="In-house project, title kept confidential">Projeto próprio, título em sigilo</span>
+          <span class="sis__mais"><span class="sis__mais-t" data-en="How it works">Como funciona</span><i aria-hidden="true"></i></span>
+        </button></h4>
+        <p class="sis__o" data-en="Opening scene of a 9:16 vertical series, from script to edit with sound, generated with AI and previsualized in 3D.">Cena de abertura de uma série vertical em 9:16, do roteiro à montagem com som, gerada com IA e previsualizada em 3D.</p>
+        <p class="sis__prova" data-en="Revised edit of 31.67 s at 1080×1920, 24 fps, stereo sound. Four video models were compared on the same shot before animating.">Montagem revisada de 31,67 s em 1080×1920, 24 fps, com som estéreo. Quatro modelos de vídeo foram comparados no mesmo plano antes da animação.</p>
+        <div class="sis__det" id="sis-v1" hidden>
+          <p data-en="A visual bible sets lens, light, palette and prompt formulas for every shot. Keyframes come from Nano Banana with the face and the glasses as references. In Blender, the street and the crossing became 3D scenes to study camera and paths, and the shop window was composited with masks that keep the reflection of the glasses. Sound effects come from ElevenLabs and a licensed catalog, and every clip gets the same color.">Uma bíblia visual define lente, luz, paleta e fórmulas de prompt para todos os planos. Os quadros-chave saem do Nano Banana com o rosto e os óculos como referência. No Blender, a rua e o cruzamento viraram cenas 3D para o estudo de câmera e trajetórias, e a vitrine foi composta com máscaras que preservam o reflexo dos óculos. Os efeitos vêm do ElevenLabs e de um catálogo licenciado, e todos os clipes recebem a mesma cor.</p>
+          <ul class="chips"><li>Google Flow</li><li>Nano Banana</li><li>Higgsfield</li><li>Seedance 2.5</li><li>MAGI-2</li><li>Blender 4.3</li><li>ElevenLabs</li><li>ffmpeg</li></ul>
+        </div>
+      </li>
+      <li class="sis">
+        <h4 class="sis__h"><button type="button" class="sis__btn" aria-expanded="false" aria-controls="sis-v2">
+          <span class="sis__nome" data-en="Shot-by-shot video orchestrator">Orquestrador de vídeo por plano</span>
+          <span class="sis__cli" data-en="Cuoncient, series production">Cuoncient, produção da série</span>
+          <span class="sis__mais"><span class="sis__mais-t" data-en="How it works">Como funciona</span><i aria-hidden="true"></i></span>
+        </button></h4>
+        <p class="sis__o" data-en="One command per shot: it sends the keyframe and the prompt to the video model, replaces the sound and applies the series finishing.">Um comando por plano: envia o quadro-chave e o prompt ao modelo de vídeo, substitui o som e aplica a finalização da série.</p>
+        <p class="sis__prova" data-en="The edit joins the raw clips and applies the finishing only once, so the handheld shake and the grain run continuously across the cuts.">A montagem une os vídeos brutos e aplica a finalização uma única vez, para que a tremida de câmera e o grão sigam contínuos sobre os cortes.</p>
+        <div class="sis__det" id="sis-v2" hidden>
+          <p data-en="PowerShell and Python scripts call the Higgsfield command line with a first frame and, when there is one, a last frame. The model's sound is discarded and replaced by ElevenLabs effects normalized to −16 LUFS. Color, grain and vignette are applied in batch with ffmpeg, and a manifest with the SHA-256 of every file records the production.">Scripts em PowerShell e Python chamam a linha de comando do Higgsfield com o quadro inicial e, quando existe, o quadro final. O som do modelo é descartado e substituído por efeitos do ElevenLabs normalizados em −16 LUFS. Cor, grão e vinheta são aplicados em lote com ffmpeg, e um manifesto com o SHA-256 de cada arquivo registra a produção.</p>
+          <ul class="chips"><li>Higgsfield CLI</li><li>PowerShell</li><li>Python</li><li>ffmpeg</li><li>ElevenLabs</li><li>Claude Code</li><li>Codex</li></ul>
+        </div>
+      </li>
+      <li class="sis">
+        <h4 class="sis__h"><button type="button" class="sis__btn" aria-expanded="false" aria-controls="sis-v3">
+          <span class="sis__nome" data-en="Local video generation">Geração de vídeo local</span>
+          <span class="sis__cli" data-en="Cuoncient, in-house workstation">Cuoncient, estação própria</span>
+          <span class="sis__mais"><span class="sis__mais-t" data-en="How it works">Como funciona</span><i aria-hidden="true"></i></span>
+        </button></h4>
+        <p class="sis__o" data-en="Open video models running on my own machine, with no per-generation cost.">Modelos abertos de vídeo executados na própria máquina, sem custo por geração.</p>
+        <p class="sis__prova" data-en="On an RTX 3060 with 12 GB, a 5.2 s shot at 480×832 took 5 min 39 s with MiniMax H3.">Em uma RTX 3060 de 12 GB, um plano de 5,2 s em 480×832 levou 5 min 39 s com o MiniMax H3.</p>
+        <div class="sis__det" id="sis-v3" hidden>
+          <p data-en="WanGP with the 20-billion-parameter MiniMax H3 (pruned version), starting from the keyframe or from crops of the character sheet (face, body and glasses). The draft comes out at 480p and the final repeats the same seed at 720p, with a face refiner and the FlashVSR upscaler. A smartphone-camera treatment in ffmpeg (grain, lifted blacks, 1 px chromatic aberration) finishes the shot.">WanGP com o MiniMax H3 de 20 bilhões de parâmetros (versão reduzida), a partir do quadro-chave ou de recortes da ficha do personagem (rosto, corpo e óculos). O rascunho sai em 480p e a versão final repete a mesma seed em 720p, com refinador de rosto e o upscaler FlashVSR. Um tratamento de câmera de celular em ffmpeg (grão, preto levantado, aberração cromática de 1 px) finaliza o plano.</p>
+          <ul class="chips"><li>WanGP</li><li>MiniMax H3</li><li>FlashVSR</li><li>ffmpeg</li></ul>
+        </div>
+      </li>
+    </ol>
+    <p class="nota" data-en="Also on this page: the &lt;a href=&quot;#ia&quot;&gt;BR Oxigênio video engine&lt;/a&gt;, which renders finished videos in 9:16 and 4:5 from a webhook, and the &lt;a href=&quot;#contato&quot;&gt;21-second video of this résumé&lt;/a&gt;, rendered from HTML with HyperFrames.">Também nesta página: o <a href="#ia">motor de vídeo da BR Oxigênio</a>, que renderiza vídeos finalizados em 9:16 e 4:5 a partir de um webhook, e o <a href="#contato">vídeo de 21 segundos deste currículo</a>, renderizado a partir de HTML com HyperFrames.</p>
+  </div>
+</section>
+
+<!-- ================= APPS ================= -->
+<section class="sec sec--apps" id="apps" aria-labelledby="apps-t">
+  <div class="shell">
+    <div class="sec__head">
+      <h2 class="sec__t" id="apps-t" data-en="Applications" data-tec="GSAP SplitText: letras abrem no eixo de largura" data-en-tec="GSAP SplitText: letters open on the width axis">Aplicativos desenvolvidos</h2>
+      <p class="sec__lead" data-en="Apps published on the App Store and Google Play, and APKs distributed directly to teams on Android. Each entry shows the app's registered identifier.">Aplicativos publicados na App Store e no Google Play e APKs distribuídos diretamente a equipes em Android. Cada item traz o identificador de registro do aplicativo.</p>
+    </div>
+    <div class="apps">
+      <p class="apps__palco" aria-hidden="true" data-tec="GSAP ScrambleText + IntersectionObserver" data-en-tec="GSAP ScrambleText + IntersectionObserver"><span class="js-app-id">br.com.brazukaclubapp</span></p>
+      <ol class="apps__lista">
+        <li class="app" data-id="br.com.brazukaclubapp">
+          <h3 class="app__nome">Brazuka Club Book</h3>
+          <p class="app__onde" data-en="iOS and Android, App Store and Google Play">iOS e Android, App Store e Google Play</p>
+          <p class="app__o" data-en="Business directory for the Brazilian community abroad: grocery stores, bakeries, pharmacies, gyms and clinics that serve customers in Portuguese, with hours, address and contact details for each.">Guia de negócios para a comunidade brasileira no exterior: mercados, padarias, farmácias, academias e clínicas com atendimento em português, com horário, endereço e contato de cada estabelecimento.</p>
+          <p class="app__x" data-en="More than 130 categories. Client: Brazuka Club LLC, USA. Version 1.0.22 on the App Store (December 2024).">Mais de 130 categorias. Cliente: Brazuka Club LLC, EUA. Versão 1.0.22 na App Store (dezembro de 2024).</p>
+          <p class="app__rodape"><code class="app__id">br.com.brazukaclubapp</code></p>
+        </li>
+        <li class="app" data-id="com.cuoncient.centerpainel">
+          <h3 class="app__nome">Center Painel</h3>
+          <p class="app__onde" data-en="Android APK and installable web app">APK Android e aplicativo web instalável</p>
+          <p class="app__o" data-en="Operations app for the store: counter sales with a barcode scanner, order queue, courier module and consumer e-invoice issuance. Customers order through a second app installed from the browser.">Aplicativo operacional da loja: venda no balcão com leitor de código de barras, fila de pedidos, módulo do entregador e emissão de NFC-e. Os clientes fazem pedidos por um segundo aplicativo, instalado pelo navegador.</p>
+          <p class="app__x" data-en="APK built by GitHub Actions on every release (Trusted Web Activity). Next.js 16, Firebase and Focus NFe. Client: Center Conveniência, PR.">APK gerado pelo GitHub Actions a cada versão (Trusted Web Activity). Next.js 16, Firebase e Focus NFe. Cliente: Center Conveniência, PR.</p>
+          <p class="app__rodape"><code class="app__id">com.cuoncient.centerpainel</code> <a class="app__url" href="https://loja.cuoncient.com" target="_blank" rel="noopener">loja.cuoncient.com</a></p>
+          <div class="app__sig app__sig--center" aria-hidden="true"><span>NFC-e</span><span data-en="authorized">autorizada</span></div>
+        </li>
+        <li class="app" data-id="marketplace.couponlandia.com">
+          <h3 class="app__nome">Couponlandia</h3>
+          <p class="app__onde" data-en="Web app">Aplicativo web</p>
+          <p class="app__o" data-en="A deals marketplace in South Florida, with Brazilian products, local vendors and daily coupons in the VIP area.">Marketplace de ofertas do sul da Flórida, com produtos brasileiros, lojistas locais e cupons diários na área VIP.</p>
+          <p class="app__x" data-en="Runs on the phone as an app. VIP area in English, Portuguese and Spanish. Built in 2024.">Funciona no celular como aplicativo. Área VIP em inglês, português e espanhol. Desenvolvido em 2024.</p>
+          <p class="app__rodape"><code class="app__id">marketplace.couponlandia.com</code> <a class="app__url" href="https://marketplace.couponlandia.com" target="_blank" rel="noopener">couponlandia.com</a></p>
+        </li>
+        <li class="app" data-id="jpcourse.cuoncient.com">
+          <h3 class="app__nome">Kashi</h3>
+          <p class="app__onde" data-en="Installable app with offline use and student accounts">Aplicativo instalável com uso offline e contas de aluno</p>
+          <p class="app__o" data-en="App for learning Japanese through songs, with automatic furigana, translation and lyrics synced to the video.">Aplicativo para o estudo de japonês por meio de músicas, com furigana automático, tradução e letra sincronizada com o vídeo.</p>
+          <p class="app__x" data-en="Sign-in with OAuth and one notebook per student, song and video search on YouTube, lyrics transcribed through an API and flashcards in three decks (characters, words and phrases) by JLPT level. A Cuoncient product. 36 automated tests. Supabase, Three.js, GSAP and kuromoji.">Login com OAuth e um caderno por aluno, busca de música e vídeo no YouTube, letra transcrita por API e flashcards em três baralhos (caracteres, palavras e frases) por nível do JLPT. Produto da Cuoncient. 36 testes automatizados. Supabase, Three.js, GSAP e kuromoji.</p>
+          <p class="app__rodape"><code class="app__id">jpcourse.cuoncient.com</code> <a class="app__url" href="https://jpcourse.cuoncient.com" target="_blank" rel="noopener">jpcourse.cuoncient.com</a> <small class="app__dev" data-en="link in development">link em desenvolvimento</small></p>
+          <div class="app__sig app__sig--kashi" aria-hidden="true" lang="ja"><ruby>歌詞<rt>かし</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ</div>
+        </li>
+        <li class="app" data-id="quiz-na-area">
+          <h3 class="app__nome">Quiz na Área</h3>
+          <p class="app__onde" data-en="Live game for events, Força Jovem Universal">Jogo ao vivo para eventos, Força Jovem Universal</p>
+          <p class="app__o" data-en="Live quiz with three synchronized screens: the admin releases questions, an LED panel broadcasts the match and players answer on their own phones, joining by QR code.">Quiz ao vivo com três telas sincronizadas: a administração libera as perguntas, o painel de LED transmite a partida e os jogadores respondem no próprio celular, entrando por QR Code.</p>
+          <p class="app__x" data-en="Six game modes (Live, Custom, Every player, All for one, Arena and X1), question decks with 1,061 Bible questions built in, automated tests and a load test that checks the scoreboard. Serverless on Vercel with Turso, or Cloudflare D1.">Seis modos de jogo (Live, Customizado, Cada um por si, Todos por um, Arena e X1), decks de perguntas com 1.061 perguntas bíblicas incluídas, testes automatizados e teste de carga que confere o placar. Servidor na Vercel com Turso, ou Cloudflare D1.</p>
+          <p class="app__rodape"><code class="app__id">quiz-na-area</code> <a class="app__url" href="https://quiz-gray-five.vercel.app" target="_blank" rel="noopener">quiz-gray-five.vercel.app</a> <small class="app__dev" data-en="link in development">link em desenvolvimento</small></p>
+          <div class="app__sig app__sig--quiz" aria-hidden="true"><span>X1</span><span>10 pts</span></div>
+        </li>
+        <li class="app" data-id="supera-fju">
+          <h3 class="app__nome">SUPERA</h3>
+          <p class="app__onde" data-en="Installable app, internal use of Força Jovem Universal">Aplicativo instalável, uso interno da Força Jovem Universal</p>
+          <p class="app__o" data-en="Follow-up of each young person in the SUPERA program: contact, reply, class attendance, hand-off to the group leader and dated notes with author. It replaced an HTML file that was merged over WhatsApp.">Acompanhamento de cada jovem do SUPERA: contato, resposta, frequência nas aulas, repasse ao líder do grupo e observações com data e autor. Substituiu um arquivo HTML que era juntado pelo WhatsApp.</p>
+          <p class="app__x" data-en="Volunteers see only their own young people; admins follow the panel by owner and by class and export the original spreadsheet. React, Supabase with RLS and Realtime, an Edge Function for access, Three.js and GSAP on the login.">Voluntário vê só os seus jovens; a coordenação acompanha o painel por responsável e por aula e baixa a planilha no formato original. React, Supabase com RLS e Realtime, Edge Function de acessos, Three.js e GSAP no login.</p>
+          <p class="app__rodape"><code class="app__id">supera-fju</code></p>
+        </li>
+        <li class="app" data-id="github.com/yugksuzuki/insmatch">
+          <h3 class="app__nome">YourFace</h3>
+          <p class="app__onde" data-en="Shopify app prototype">Protótipo de aplicativo para Shopify</p>
+          <p class="app__o" data-en="Recommends a store's products based on images the user saved on Instagram or Pinterest, using visual similarity.">Recomenda produtos de uma loja com base nas imagens salvas pelo usuário no Instagram ou no Pinterest, por similaridade visual.</p>
+          <p class="app__x" data-en="Image embeddings with CLIP, vector search in Pinecone and an app embedded in Shopify. Node and Express, 2025.">Embeddings de imagem com CLIP, busca vetorial no Pinecone e aplicativo incorporado à Shopify. Node e Express, 2025.</p>
+          <p class="app__rodape"><code class="app__id">github.com/yugksuzuki/insmatch</code></p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ================= AGENDA ================= -->
 <section class="sec sec--agenda" id="agenda" aria-labelledby="agenda-t">
   <div class="shell">
@@ -742,9 +742,10 @@
         <div class="prod__a">
           <span class="prod__nome">Força Jovem Universal</span>
           <span class="prod__o" data-en="Multi-page rebuild of forcajovemuniversal.com, the youth site of Universal Church, deployed on the church's own infrastructure: Kubernetes, the church's own database and its GitLab. Alongside it: the live quiz app, the SUPERA follow-up system and an asset-control system with QR codes.">Reconstrução em várias páginas do forcajovemuniversal.com, o site da frente jovem da Universal, publicado na infraestrutura da própria igreja: Kubernetes, banco de dados próprio da igreja e o GitLab dela. Junto dele: o aplicativo de quiz ao vivo, o sistema de acompanhamento do SUPERA e o controle de patrimônio com QR Code.</span>
-          <span class="prod__x" data-en="Kubernetes, the church's database, GitLab; content panel for the team.">Kubernetes, banco da igreja, GitLab; painel de conteúdo para a equipe.</span>
+          <span class="prod__x" data-en="Went live through the church IT's corporate go-live standard: functional and technical documentation, architecture and data-flow diagrams, RBAC with a password vault, OWASP Top 10 review with SAST and DAST, pentest, load test, backup and restore tested, monitoring, documented rollback and an approved change request (GMUD).">Entrou em produção pelo padrão corporativo de go-live da TI da igreja: documentação funcional e técnica, diagramas de arquitetura e fluxo de dados, RBAC com cofre de senhas, revisão OWASP Top 10 com SAST e DAST, pentest, teste de carga, backup e restore testados, monitoramento, rollback documentado e GMUD aprovada.</span>
           <span class="prod__url prod__url--off" data-en="Link not yet public">Link ainda não publicado</span>
         </div>
+        <div class="prod__sig prod__sig--golive" aria-hidden="true"><span>Pentest</span><span data-en="Load">Carga</span><span>Restore</span><span>Rollback</span><span>GMUD</span></div>
       </li>
       <li class="prod">
         <a class="prod__a" href="https://judzi.cuoncient.com" target="_blank" rel="noopener">
@@ -756,20 +757,20 @@
         <div class="prod__sig prod__sig--judzi" aria-hidden="true"><span>332</span><span>R$&nbsp;••,••</span></div>
       </li>
       <li class="prod">
-        <div class="prod__a">
+        <a class="prod__a" href="https://foccus.cuoncient.com" target="_blank" rel="noopener">
           <span class="prod__nome">Foccus Road Service</span>
           <span class="prod__o" data-en="Rebuild of the site of a 24/7 mobile truck and trailer repair company serving New Jersey, Pennsylvania, Delaware and Maryland, in the United States.">Reconstrução do site de uma empresa de reparo móvel de caminhões e reboques, 24 horas, em Nova Jersey, Pensilvânia, Delaware e Maryland, nos Estados Unidos.</span>
-          <span class="prod__x" data-en="Own code on Vercel, in English, kept out of search engines while under client review.">Código próprio na Vercel, em inglês, fora dos buscadores enquanto está em aprovação com o cliente.</span>
-          <span class="prod__url prod__url--off" data-en="Under client review">Em aprovação com o cliente</span>
-        </div>
+          <span class="prod__x" data-en="Own code on Vercel, in English, kept out of search engines while under client review; the final domain comes after approval.">Código próprio na Vercel, em inglês, fora dos buscadores enquanto está em aprovação com o cliente; o domínio definitivo entra depois da aprovação.</span>
+          <span class="prod__url"><span data-en="See the site">Ver o site</span> <small class="prod__dev" data-en="link in development">link em desenvolvimento</small></span>
+        </a>
       </li>
       <li class="prod">
-        <div class="prod__a">
+        <a class="prod__a" href="https://gabi-rho.vercel.app" target="_blank" rel="noopener">
           <span class="prod__nome">Gabriela Seleme</span>
           <span class="prod__o" data-en="Bilingual site for a visual artist structured as a gallery, with one artwork per screen and a full-screen video of her creative process.">Site bilíngue de artista plástica estruturado como galeria, com uma obra por tela e vídeo do processo criativo em tela cheia.</span>
           <span class="prod__x" data-en="54 tests, Lighthouse in CI, security headers.">54 testes, Lighthouse no CI, cabeçalhos de segurança.</span>
-          <span class="prod__url prod__url--off" data-en="New domain being published (gseleme.com.br)">Domínio novo em publicação (gseleme.com.br)</span>
-        </div>
+          <span class="prod__url"><span data-en="See the site">Ver o site</span> <small class="prod__dev" data-en="link in development">link em desenvolvimento</small></span>
+        </a>
         <div class="prod__sig prod__sig--gabi" aria-hidden="true"><span>Encontro</span><span>Desabrochar</span><span>Instante</span></div>
       </li>
       <li class="prod">
@@ -841,15 +842,15 @@
     </div>
     <ul class="papeis">
       <li class="papel">
-        <h3><span>Cuoncient</span> <small data-en="CEO and developer">CEO e desenvolvedor</small></h3>
+        <h3><span>Cuoncient</span> <small data-en="CEO and developer · marketing and technology agency">CEO e desenvolvedor · agência de marketing e tecnologia</small></h3>
         <p data-en="Agency leadership and technical responsibility for websites, systems, automation and AI.">Direção da agência e responsabilidade técnica por sites, sistemas, automações e IA.</p>
       </li>
       <li class="papel">
-        <h3><span>DUACT</span> <small data-en="Developer, invoicing and e-commerce">Desenvolvedor, notas fiscais e e-commerce</small></h3>
+        <h3><span>DUACT</span> <small data-en="Full-stack developer since 2023, invoicing and e-commerce · electric vehicle store">Desenvolvedor fullstack desde 2023, notas fiscais e e-commerce · loja de veículos elétricos</small></h3>
         <p data-en="Electric scooter company in Porto Belo, SC. Invoicing in OMIE, management of the online store and parts catalog, development of the sales rep chatbot on WhatsApp and automation of the invoice queue.">Empresa de scooters elétricas em Porto Belo, SC. Emissão de notas fiscais no OMIE, gestão da loja virtual e do catálogo de peças, desenvolvimento do chatbot de representantes no WhatsApp e automação da fila de notas.</p>
       </li>
       <li class="papel">
-        <h3><span>Art 7 Epoxy LLC</span> <small data-en="Digital marketing and web, USA">Marketing digital e web, EUA</small></h3>
+        <h3><span>Art 7 Epoxy LLC</span> <small data-en="Digital marketing and web, USA · epoxy flooring company">Marketing digital e web, EUA · empresa de pisos de epóxi</small></h3>
         <p data-en="Epoxy flooring company in Massachusetts. Local SEO with city pages, Google Ads and Local Services Ads, automated blog, site performance optimization and reporting.">Empresa de pisos em epóxi em Massachusetts. SEO local com páginas por cidade, Google Ads e Local Services Ads, blog automatizado, otimização de desempenho do site e relatórios.</p>
       </li>
       <li class="papel">
@@ -861,27 +862,28 @@
         <p data-en="A 9:16 vertical suspense series (title kept confidential): visual bible, keyframes, animation with MAGI-2, Seedance and Kling on Higgsfield, local generation with MiniMax H3, previsualization and compositing in Blender, sound with ElevenLabs and finishing in ffmpeg. Videos rendered by code for BR Oxigênio, in 9:16 and 4:5.">Série vertical de suspense em 9:16 (título em sigilo): bíblia visual, quadros-chave, animação com MAGI-2, Seedance e Kling no Higgsfield, geração local com o MiniMax H3, previsualização e composição no Blender, som com ElevenLabs e finalização em ffmpeg. Vídeos renderizados por código para a BR Oxigênio, em 9:16 e 4:5.</p>
       </li>
       <li class="papel">
-        <h3><span>Força Jovem Universal</span> <small data-en="Web and app developer">Desenvolvedor web e de aplicativos</small></h3>
-        <p data-en="Rebuild of the forcajovemuniversal.com site on the church's infrastructure (Kubernetes, its own database, GitLab), the Quiz na Área app for live events, the SUPERA follow-up system and asset control with QR codes.">Reconstrução do site forcajovemuniversal.com na infraestrutura da igreja (Kubernetes, banco próprio, GitLab), aplicativo Quiz na Área para eventos ao vivo, sistema de acompanhamento do SUPERA e controle de patrimônio com QR Code.</p>
+        <h3><span>Força Jovem Universal</span> <small data-en="Web and app developer · youth arm of Universal Church">Desenvolvedor web e de aplicativos · frente jovem da Igreja Universal</small></h3>
+        <p data-en="Rebuild of the forcajovemuniversal.com site on the church's infrastructure (Kubernetes, its own database, GitLab), approved through the corporate go-live checklist (pentest, load test, restore, monitoring, rollback and change request); the Quiz na Área app for live events, the SUPERA follow-up system and asset control with QR codes.">Reconstrução do site forcajovemuniversal.com na infraestrutura da igreja (Kubernetes, banco próprio, GitLab), aprovada pelo checklist corporativo de go-live (pentest, teste de carga, restore, monitoramento, rollback e GMUD); aplicativo Quiz na Área para eventos ao vivo, sistema de acompanhamento do SUPERA e controle de patrimônio com QR Code.</p>
       </li>
       <li class="papel">
-        <h3><span data-en="HotelariaWeb partnership">Parceria HotelariaWeb</span> <small data-en="Social media and paid traffic">Social media e tráfego pago</small></h3>
+        <h3><span data-en="HotelariaWeb partnership">Parceria HotelariaWeb</span> <small data-en="Social media and paid traffic · hospitality marketing agency">Social media e tráfego pago · agência de marketing para hotelaria</small></h3>
         <p data-en="Social media and Meta Ads for partnership clients such as BR Oxigênio, a medical and industrial gas distributor in Goiás. Proposals and launch sites.">Social media e Meta Ads para clientes da parceria, como a BR Oxigênio, distribuidora de gases medicinais e industriais em Goiás. Elaboração de propostas e sites de lançamento.</p>
       </li>
     </ul>
 
-    <h3 class="linha__t" data-en="From 2024 to 2026">De 2024 a 2026</h3>
+    <h3 class="linha__t" data-en="From 2023 to 2026">De 2023 a 2026</h3>
     <div class="linha" data-tec="GSAP DrawSVG preso à rolagem" data-en-tec="GSAP DrawSVG tied to scroll">
       <svg class="linha__fio" preserveAspectRatio="none" viewBox="0 0 4 100" aria-hidden="true"><line x1="2" y1="0" x2="2" y2="100"/></svg>
       <ol>
-        <li class="linha__ano"><time datetime="2024">2024</time><p data-en="Couponlandia marketplace, for deals and Brazilian vendors in South Florida.">Marketplace da Couponlandia, de ofertas e lojistas brasileiros no sul da Flórida.</p></li>
-        <li class="linha__ano"><time datetime="2025">2025</time><p data-en="Sales rep chatbot on WhatsApp for DUACT, integration between the online store and OMIE, and the YourFace prototype (CLIP and Pinecone).">Chatbot de representantes da DUACT no WhatsApp, integração entre a loja virtual e o OMIE e protótipo do YourFace (CLIP e Pinecone).</p></li>
-        <li><time datetime="2026-05" data-en="May 26">Mai 26</time><p data-en="First city pages for Art 7 Epoxy, built in Elementor.">Primeiras páginas por cidade da Art 7 Epoxy, montadas no Elementor.</p></li>
-        <li><time datetime="2026-07" data-en="Jul 26">Jul 26</time><p data-en="Meta Ads management for V.BIKE's two stores, with analysis in Python. Proposal and stack for Gabriela Seleme's site.">Gestão de Meta Ads da V.BIKE em duas lojas, com análise em Python. Proposta e stack do site da Gabriela Seleme.</p></li>
-        <li><time datetime="2026-08" data-en="Aug 26">Ago 26</time><p data-en="Five-step quote calculator for Art 7, with leads integrated into HubSpot.">Calculadora de orçamento da Art 7 em cinco etapas, com leads integrados ao HubSpot.</p></li>
-        <li><time datetime="2026-09" data-en="Sep 26">Set 26</time><p data-en="Launch of the blog engine and the operation's knowledge base (vault, n8n and two Claude accounts).">Lançamento do motor do blog e da base de conhecimento da operação (cofre, n8n e duas contas do Claude).</p></li>
-        <li><time datetime="2026-10" data-en="Oct 26">Out 26</time><p data-en="RAG over the Art 7 pages, Judzi, Kashi, the Center store with its Android APK, the video engine, performance optimization and the invoice panel.">RAG das páginas da Art 7, Judzi, Kashi, loja da Center com APK Android, motor de vídeo, otimização de desempenho e painel de notas fiscais.</p></li>
-        <li><time datetime="2026-11" data-en="Nov 26">Nov 26</time><p data-en="Vertical series: visual bible, four video models compared, local generation in WanGP, previsualization in Blender and the shot-by-shot orchestrator. Scheduled agents on Hermes, the live quiz app and the new Força Jovem Universal site.">Série vertical: bíblia visual, quatro modelos de vídeo comparados, geração local no WanGP, previsualização no Blender e orquestrador por plano. Agentes agendados no Hermes, aplicativo de quiz ao vivo e o novo site da Força Jovem Universal.</p></li>
+        <li class="linha__ano"><time datetime="2023">2023</time><p><b class="linha__onde" data-en="Electric vehicle store (DUACT)">Loja de veículos elétricos (DUACT)</b> <span data-en="Junior full-stack developer: back end and front end, websites and applications.">Desenvolvedor fullstack júnior: back-end e front-end, sites e aplicações.</span></p></li>
+        <li class="linha__ano"><time datetime="2024">2024</time><p><b class="linha__onde" data-en="Marketplace in the US (Couponlandia)">Marketplace nos EUA (Couponlandia)</b> <span data-en="Couponlandia marketplace, for deals and Brazilian vendors in South Florida.">Marketplace da Couponlandia, de ofertas e lojistas brasileiros no sul da Flórida.</span></p></li>
+        <li class="linha__ano"><time datetime="2025">2025</time><p><b class="linha__onde" data-en="Electric vehicle store (DUACT)">Loja de veículos elétricos (DUACT)</b> <span data-en="Sales rep chatbot on WhatsApp for DUACT, integration between the online store and OMIE, and the YourFace prototype (CLIP and Pinecone).">Chatbot de representantes da DUACT no WhatsApp, integração entre a loja virtual e o OMIE e protótipo do YourFace (CLIP e Pinecone).</span></p></li>
+        <li><time datetime="2026-05" data-en="May 26">Mai 26</time><p><b class="linha__onde" data-en="Marketing and technology agency (Cuoncient)">Agência de marketing e tecnologia (Cuoncient)</b> <span data-en="First city pages for Art 7 Epoxy, built in Elementor.">Primeiras páginas por cidade da Art 7 Epoxy, montadas no Elementor.</span></p></li>
+        <li><time datetime="2026-07" data-en="Jul 26">Jul 26</time><p><b class="linha__onde" data-en="Marketing and technology agency (Cuoncient)">Agência de marketing e tecnologia (Cuoncient)</b> <span data-en="Meta Ads management for V.BIKE's two stores, with analysis in Python. Proposal and stack for Gabriela Seleme's site.">Gestão de Meta Ads da V.BIKE em duas lojas, com análise em Python. Proposta e stack do site da Gabriela Seleme.</span></p></li>
+        <li><time datetime="2026-08" data-en="Aug 26">Ago 26</time><p><b class="linha__onde" data-en="Marketing and technology agency (Cuoncient)">Agência de marketing e tecnologia (Cuoncient)</b> <span data-en="Five-step quote calculator for Art 7, with leads integrated into HubSpot.">Calculadora de orçamento da Art 7 em cinco etapas, com leads integrados ao HubSpot.</span></p></li>
+        <li><time datetime="2026-09" data-en="Sep 26">Set 26</time><p><b class="linha__onde" data-en="Marketing and technology agency (Cuoncient)">Agência de marketing e tecnologia (Cuoncient)</b> <span data-en="Launch of the blog engine and the operation's knowledge base (vault, n8n and two Claude accounts).">Lançamento do motor do blog e da base de conhecimento da operação (cofre, n8n e duas contas do Claude).</span></p></li>
+        <li><time datetime="2026-10" data-en="Oct 26">Out 26</time><p><b class="linha__onde" data-en="Marketing and technology agency (Cuoncient)">Agência de marketing e tecnologia (Cuoncient)</b> <span data-en="RAG over the Art 7 pages, Judzi, Kashi, the Center store with its Android APK, the video engine, performance optimization and the invoice panel.">RAG das páginas da Art 7, Judzi, Kashi, loja da Center com APK Android, motor de vídeo, otimização de desempenho e painel de notas fiscais.</span></p></li>
+        <li><time datetime="2026-11" data-en="Nov 26">Nov 26</time><p><b class="linha__onde" data-en="Agency (Cuoncient) and Força Jovem Universal">Agência (Cuoncient) e Força Jovem Universal</b> <span data-en="Vertical series: visual bible, four video models compared, local generation in WanGP, previsualization in Blender and the shot-by-shot orchestrator. Scheduled agents on Hermes, the live quiz app and the new Força Jovem Universal site.">Série vertical: bíblia visual, quatro modelos de vídeo comparados, geração local no WanGP, previsualização no Blender e orquestrador por plano. Agentes agendados no Hermes, aplicativo de quiz ao vivo e o novo site da Força Jovem Universal.</span></p></li>
       </ol>
     </div>
   </div>
@@ -1076,7 +1078,7 @@
 <script src="/gui/vendor/Flip.min.js" defer></script>
 <script src="/gui/vendor/DrawSVGPlugin.min.js" defer></script>
 <script src="/gui/vendor/lenis.min.js" defer></script>
-<script src="/gui/gui.js?v=202612020906" defer></script>
-<script type="module" src="/gui/hero3d.js?v=202612020906"></script>
+<script src="/gui/gui.js?v=202612020916" defer></script>
+<script type="module" src="/gui/hero3d.js?v=202612020916"></script>
 </body>
 </html>

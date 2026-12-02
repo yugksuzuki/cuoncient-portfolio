@@ -57,7 +57,7 @@ No PDF o acento vira `#2e4d70` sobre o papel branco.
 - Numeração só onde há sequência real (linha do tempo). Sistemas e apps não levam número.
 - Faixas `sumi-2` alternam com o fundo para separar blocos longos sem precisar de borda.
 - **"Como funciona"** nos 15 sistemas (e nos 3 cartões de vídeo) (27/10, o Gui achou o + discreto demais): uma pílula azul-aço translúcida com o texto e um + num círculo cheio de 32 px. No hover e aberta, a pílula enche e o + vira ×. Abaixo de 560 px o texto fica só para leitor de tela e sobra o círculo, que ainda é o elemento mais claro da linha.
-- Menu: Perfil, Orquestração, Aplicativos, Agentes, Vídeo com IA, Experiência e Competências (Resultados saiu do menu em 01/12, a seção continua), a partir de 1200 px (Cuoncient e Formação continuam na página, fora do menu). Com sete itens, de 1200 a 1359 px a barra aperta só a respiração (gap 16 px e links com 6 px de lado); medido em PT, que é o idioma mais longo aqui, com a Archivo carregada. O traço da seção atual lê o padding do link, então acompanha os dois regimes.
+- Menu: Perfil, Orquestração, Aplicativos, Agentes, Vídeo com IA, Experiência e Competências (Resultados saiu do menu em 01/12, a seção continua), a partir de 1200 px (Cuoncient e Formação continuam na página, fora do menu). Com sete itens, de 1200 a 1359 px a barra aperta só a respiração (gap 16 px e links com 5 px de lado); medido em PT, que é o idioma mais longo aqui, com a Archivo carregada. O traço da seção atual lê o padding do link, então acompanha os dois regimes.
 
 
 ## Assinatura

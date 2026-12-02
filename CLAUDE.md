@@ -151,6 +151,12 @@ abre com os quatro formatos e as ferramentas criativas. FJU: o site roda na infr
 banco próprio, GitLab), sem link público por enquanto; o SUPERA é interno (sem link, tem dados pessoais); o Quiz
 tem link (quiz-gray-five.vercel.app). Foccus e o domínio novo da Gabriela (gseleme.com.br) entram sem link até
 publicarem.
+Ainda em 02/12: Agentes de IA subiu para logo depois da Orquestração (menu: Perfil, Orquestração, Agentes de IA,
+Vídeo com IA, Aplicativos, Experiência, Competências; na barra apertada os links têm 5 px de lado). Link provisório de
+projeto pronto ganha o selo "link em desenvolvimento" (`.prod__dev` / `.app__dev`): Foccus, Gabriela (gabi-rho),
+Kashi e Quiz. FJU: entrou em produção pelo checklist corporativo de go-live da TI da igreja (pentest, carga, restore,
+monitoramento, rollback, GMUD); o nome interno do documento não vai para a página. Linha do tempo começa em 2023
+(fullstack júnior na DUACT) e cada item diz onde foi (tipo de empresa + nome), pedido do Gui.
 
 **Partículas em `/gui`.** O canvas `#gl` é fixo e fica atrás da página inteira
 (`z-index: -1`), por isso o `body` do currículo não tem fundo (só o `html`) e as
