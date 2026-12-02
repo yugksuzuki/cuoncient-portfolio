@@ -1,10 +1,10 @@
 /* Service worker do currículo (escopo /gui/): o app instalado abre mesmo sem internet.
-   Gerado por _src/build.sh a partir deste arquivo; 202612021020 é a versão do build, a mesma do ?v= dos arquivos.
+   Gerado por _src/build.sh a partir deste arquivo; 202612021025 é a versão do build, a mesma do ?v= dos arquivos.
    - A página (/gui/) vem da rede primeiro e cai no cache quando não há conexão.
    - CSS, JS, bibliotecas, foto e ícones: cache primeiro (o ?v= muda a cada build).
    - Fontes do Google: o cache responde e a rede atualiza por trás.
    - PDF, vídeo, APK, vCard e o axe-core passam direto: são grandes ou baixados de propósito. */
-const V = '202612021020';
+const V = '202612021025';
 const CACHE = 'gui-' + V;
 const FONTES = 'gui-fontes';
 const PAGINA = '/gui/';
