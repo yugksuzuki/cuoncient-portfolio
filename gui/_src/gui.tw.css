@@ -380,6 +380,13 @@
   .prod__sig--golive { display: flex; flex-wrap: wrap; gap: 6px; max-width: 300px; }
   .prod__sig--golive span { font-size: 13px; color: var(--color-papel); border: 1px solid var(--color-ao); border-radius: 6px; padding: 4px 10px 4px 26px; position: relative; }
   .prod__sig--golive span::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 4px; border-left: 2px solid var(--color-ao-claro); border-bottom: 2px solid var(--color-ao-claro); transform: translateY(-70%) rotate(-45deg); }
+  .sub--base { margin-top: 0; }
+  .base { list-style: none; margin: 20px 0 88px; padding: 0; display: grid; gap: 0 32px; }
+  @media (min-width: 700px) { .base { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .base { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .base > li { border-top: 1px solid var(--color-linha-forte); padding: 18px 0 24px; }
+  .base h4 { margin: 0; font-size: 19px; font-weight: 580; letter-spacing: -0.01em; font-variation-settings: "wdth" 90; }
+  .base .chips { margin-top: 12px; }
   .prod__dev, .app__dev { display: inline-block; margin-left: 6px; padding: 1px 8px; font-size: 12.5px; color: var(--color-gin); border: 1px solid var(--color-linha-forte); border-radius: 999px; text-decoration: none; vertical-align: middle; }
   .prod__url.prod__url--off { text-decoration: none; color: var(--color-gin); }
 
@@ -769,6 +776,12 @@
   .modelos tbody th, .modelos td { padding: 2pt 6pt 2pt 0; color: var(--p-sub) !important; }
   .modelo__n { font-size: 9.4pt; color: var(--p-tinta) !important; font-variation-settings: "wdth" 100; }
   .sub--video { margin-top: 6pt; }
+  .base { margin: 2pt 0 6pt; grid-template-columns: 1fr 1fr 1fr; gap: 0 12pt; }
+  .base > li { border: 0; padding: 2pt 0; }
+  .base h4 { font-size: 9.4pt; color: var(--p-tinta); font-variation-settings: "wdth" 100; }
+  .base .chips { margin-top: 1pt; display: block; }
+  .base .chips li { display: inline; border: 0; padding: 0; font-size: 8.4pt; color: var(--p-sub); }
+  .base .chips li:not(:last-child)::after { content: ", "; }
   .camadas { margin: 2pt 0 4pt; grid-template-columns: 1fr 1fr; gap: 0 14pt; }
   .camadas li { border: 0; padding: 1.5pt 0; display: block; }
   .camadas b { font-size: 9.6pt; color: var(--p-tinta); font-variation-settings: "wdth" 100; } .camadas b::after { content: ". "; }
