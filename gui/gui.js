@@ -277,7 +277,7 @@
 
   /* ------------------------------------------------------------ sistemas */
   function contarSistemas() {
-    var n = $$('.sis:not(.is-off)').length;
+    var n = $$('#sistemas .sis:not(.is-off)').length;
     var el = $('.js-nsis');
     if (el) {
       el.textContent = n;
@@ -306,7 +306,7 @@
       b.addEventListener('click', function () {
         var f = b.dataset.filtro;
         botoes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        var itens = $$('.sis');
+        var itens = $$('#sistemas .sis');
         var estado = (temGsap && window.Flip && !reduz) ? Flip.getState(itens) : null;
         itens.forEach(function (li) {
           var tags = (li.dataset.tags || '').split(' ');
@@ -646,7 +646,8 @@
       var moverInd = function () {
         var a = $('.bar__nav a.is-aqui');
         if (!a || !nav.offsetWidth) { gsap.to(ind, { opacity: 0, duration: 0.2 }); return; }
-        gsap.to(ind, { x: a.offsetLeft + 10, width: a.offsetWidth - 20, opacity: 1, duration: reduz ? 0 : 0.55, ease: 'expo.out' });
+        var pad = parseFloat(getComputedStyle(a).paddingLeft) || 0; // 10 px, ou 6 px na barra apertada
+        gsap.to(ind, { x: a.offsetLeft + pad, width: a.offsetWidth - pad * 2, opacity: 1, duration: reduz ? 0 : 0.55, ease: 'expo.out' });
       };
       new MutationObserver(moverInd).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
       window.addEventListener('resize', moverInd);
@@ -843,6 +844,147 @@
         onToggle: function (st) { if (st.isActive) tl.play(); else tl.pause(); }
       });
     });
+  }
+
+  /* ------------------------------------- orquestração: a demanda percorre os agentes */
+  // Cada demanda é uma lista de etapas (.orq__log li[data-n]) que aponta para nós da malha (.orq__no[data-n]).
+  // O fio é um caminho reto entre os centros dos nós, desenhado por stroke-dashoffset; o ponto anda junto.
+  // Enquanto a seção está na tela as demandas se revezam sozinhas; um clique assume o controle.
+  function orquestra() {
+    var orq = $('.orq');
+    if (!orq) return;
+    var botoes = $$('.orq__dem button', orq), logs = $$('.orq__log', orq);
+    var malha = $('.orq__malha', orq), fio = $('.orq__fio', orq), tk = $('.orq__tk', orq);
+    var anima = temGsap && !reduz && !!window.ScrollTrigger;
+    var atual = botoes[0] ? botoes[0].dataset.d : null, tl = null, auto = true, visivel = false, espera = null;
+
+    function no(n) { return $('.orq__no[data-n="' + n + '"]', malha); }
+    function centro(el) {
+      var m = malha.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return { x: r.left - m.left + r.width / 2, y: r.top - m.top + r.height / 2 };
+    }
+    function limpar() {
+      $$('.orq__no', malha).forEach(function (x) { x.classList.remove('is-on', 'is-agora'); });
+      $$('.orq__log li', orq).forEach(function (x) { x.classList.remove('is-feito', 'is-agora'); });
+    }
+    function mostrar(d) {
+      atual = d;
+      botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === d)); });
+      logs.forEach(function (l) { l.hidden = l.dataset.d !== d; });
+    }
+    function tocar(d, instantaneo) {
+      mostrar(d);
+      if (!anima) return;
+      if (tl) tl.kill();
+      window.clearTimeout(espera);
+      limpar();
+      var passos = $$('.orq__log[data-d="' + d + '"] li', orq);
+      var pts = [centro(no('hub'))].concat(passos.map(function (li) { return centro(no(li.dataset.n)); }));
+      var acum = [0];
+      for (var i = 1; i < pts.length; i++) acum.push(acum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+      var L = acum[acum.length - 1] || 1;
+      fio.setAttribute('d', pts.map(function (q, i) { return (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }).join(' '));
+      fio.style.strokeDasharray = L;
+      var o = { s: 0 };
+      function pintar() {
+        fio.style.strokeDashoffset = L - o.s;
+        var pt = fio.getPointAtLength(Math.min(o.s, L - 0.01));
+        tk.setAttribute('cx', pt.x); tk.setAttribute('cy', pt.y);
+      }
+      pintar();
+      no('hub').classList.add('is-on');
+      tl = gsap.timeline({ onComplete: function () { if (auto && visivel) espera = window.setTimeout(proxima, 2600); } });
+      passos.forEach(function (li, k) {
+        var dur = Math.max(0.35, (acum[k + 1] - acum[k]) / 420);
+        tl.to(o, { s: acum[k + 1], duration: dur, ease: 'power2.inOut', onUpdate: pintar });
+        tl.call(function () {
+          $$('.orq__no.is-agora', malha).forEach(function (x) { x.classList.remove('is-agora'); });
+          var alvo = no(li.dataset.n); alvo.classList.add('is-on', 'is-agora');
+          passos.forEach(function (x, j) { x.classList.toggle('is-feito', j < k); x.classList.toggle('is-agora', j === k); });
+        });
+        tl.to({}, { duration: 0.45 });
+      });
+      tl.call(function () { passos.forEach(function (x) { x.classList.add('is-feito'); x.classList.remove('is-agora'); }); });
+      if (instantaneo) tl.progress(1);
+    }
+    function proxima() {
+      var i = 0;
+      botoes.forEach(function (b, k) { if (b.dataset.d === atual) i = k; });
+      tocar(botoes[(i + 1) % botoes.length].dataset.d);
+    }
+    botoes.forEach(function (b) {
+      b.addEventListener('click', function () { auto = false; tocar(b.dataset.d); });
+    });
+    if (!anima) return;
+    orq.classList.add('is-vivo');
+    limpar();
+    $('.orq__no[data-n="hub"]', malha).classList.add('is-on');
+    ScrollTrigger.create({
+      trigger: orq, start: 'top 70%', end: 'bottom 20%',
+      onToggle: function (st) {
+        visivel = st.isActive;
+        if (visivel && !tl) tocar(atual);
+        else if (visivel && auto && tl && !tl.isActive()) espera = window.setTimeout(proxima, 1200);
+        else if (!visivel) window.clearTimeout(espera);
+      }
+    });
+    var fila = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(fila);
+      fila = window.setTimeout(function () { if (tl) tocar(atual, true); }, 200);
+    });
+  }
+
+  /* --------------------------------------------- vídeo: a mesa de montagem */
+  // O cursor percorre as seis etapas conforme a rolagem (scrub). O estado inicial do HTML é tudo aceso;
+  // só depois que o GSAP pinta o primeiro quadro a mesa ganha .is-vivo e pode apagar os blocos.
+  function video() {
+    var mesa = $('.mesa');
+    if (!mesa || !temGsap || reduz || !window.ScrollTrigger) return;
+    var cursor = $('.mesa__cursor', mesa), area = $('.mesa__area', mesa);
+    var blocos = $$('.mesa__b', mesa), etapas = $$('.etapa');
+    var ultima = -1;
+    function pintar(p) {
+      var w = area.offsetWidth;
+      cursor.style.transform = 'translateX(' + (p * w).toFixed(1) + 'px)';
+      var e = Math.min(6, Math.floor(p * 6) + 1); // etapa sob o cursor, de 1 a 6
+      if (p <= 0.001) e = 0;
+      if (e === ultima) return;
+      ultima = e;
+      blocos.forEach(function (b) {
+        var n = +b.dataset.e;
+        b.classList.toggle('is-on', n <= e);
+        b.classList.toggle('is-agora', n === e);
+      });
+      etapas.forEach(function (li) { li.classList.toggle('is-agora', +li.dataset.e === e); });
+    }
+    ScrollTrigger.create({
+      trigger: mesa, start: 'top 72%', endTrigger: '.etapas', end: 'bottom 55%', scrub: 0.5,
+      onUpdate: function (st) { pintar(st.progress); },
+      onRefresh: function (st) { ultima = -1; pintar(st.progress); }
+    });
+    pintar(0);
+    mesa.classList.add('is-vivo');
+
+    // nomes dos modelos embaralham uma vez quando a tabela entra
+    var tabela = $('.modelos');
+    if (tabela && window.ScrambleTextPlugin) {
+      gsap.registerPlugin(ScrambleTextPlugin);
+      ScrollTrigger.create({
+        trigger: tabela, start: 'top 80%', once: true,
+        onEnter: function () {
+          $$('.modelo__n', tabela).forEach(function (el, i) {
+            gsap.to(el, { duration: 0.9, delay: i * 0.1, ease: 'none',
+              scrambleText: { text: el.textContent, chars: '0123456789ABCDEFGHKMX-.', speed: 0.6, revealDelay: 0.2 } });
+          });
+        }
+      });
+    }
+    // cartões de produção: o + gira uma vez, como nos agentes
+    var lista = $('.sistemas--video');
+    if (lista) ScrollTrigger.create({ trigger: lista, start: 'top 80%', once: true, onEnter: function () {
+      gsap.fromTo($$('.sis__mais i', lista), { rotation: 0 }, { rotation: 180, duration: 0.9, ease: 'power3.inOut', stagger: 0.07, clearProps: 'transform' });
+    } });
   }
 
   /* ------------------------------------------------- perfil: o retrato abre */
@@ -1125,6 +1267,8 @@
     movimento();
     idiomas();
     fluxos();
+    orquestra();
+    video();
     perfil();
     raioX();
     aoVivo();

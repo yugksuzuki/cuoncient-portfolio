@@ -93,8 +93,8 @@ celular, sem media query. O `min()` é o que segura os 320px.
 Página própria em `gui/` (cuoncient.com/gui), separada do portfólio: não usa o
 `styles.css` nem o `script.js` da raiz. Lá dentro, Tailwind compilado, GSAP
 (ScrollTrigger, SplitText, ScrambleText, Flip, DrawSVG), Lenis e Three.js, todos
-auto-hospedados, mais os PDFs (PT e EN, 4 páginas cada), a imagem de
-compartilhamento e um reel de 18 s feito em HyperFrames. A fonte e o passo a
+auto-hospedados, mais os PDFs (PT e EN, 6 páginas cada), a imagem de
+compartilhamento e um reel de 21,5 s feito em HyperFrames. A fonte e o passo a
 passo para regerar estão em `gui/_src/` (fora do deploy), e o DNA visual
 (cores, tipo, movimento, regras) está em `gui/_src/DESIGN.md`. Mesma regra dos
 cases: nenhum número sem estar no cofre ou numa fonte pública.
@@ -122,6 +122,28 @@ novo e atualize o texto.
 elétrico. Tokens no `@theme` do `gui/_src/gui.tw.css`; as cores das partículas ficam no `iniciar()`
 do `hero3d.src.js` e as do reel no `:root` do `_src/reel.html`. Mudou a paleta? Mude os três, regere
 reel, og e PDFs.
+
+**Vídeo com IA em `/gui` (desde 01/12/2026).** Seção `#video`, entre Agentes e a agenda, pedida pelo Gui:
+"novas experiências como agentes de IA e principalmente desenvolvimento de vídeos". Tem a mesa de montagem
+(seis faixas, cursor preso à rolagem pelo ScrollTrigger, mesmo princípio da esteira da raiz: o padrão é tudo
+aceso e só a classe `.is-vivo` autoriza apagar), as seis etapas, a tabela de modelos (ScrambleText) e três
+cartões no formato `.sis` (série vertical, orquestrador por plano, geração local). **O título da série não aparece em lugar nenhum** (página, PDF, reel, commits): pedido do Gui em 01/12/2026, por sigilo; ela é apresentada como projeto próprio. O filtro e a contagem dos
+agentes olham só `#sistemas`, por isso os cartões de vídeo não entram no "15 sistemas". Fontes dos números:
+`Projetos/Serie vertical ZI.md` e `Diário/2026-11-23.md` no cofre, e o repositório público `yugksuzuki/nanda`
+(`BIBLIA_VISUAL.md` e `Cenas/Cena01/Producao_Codex/README.md`). O cartão "Agentes agendados no Telegram" (Hermes)
+entrou em Agentes com base em `Projetos/Hermes.md` e `Hermes/Entregas/`: se o Hermes for desligado, sai daqui.
+Na raiz, o escopo de Social Media ganhou o item 05 e "Também rodando hoje" ganhou "Vídeo com IA, plano a plano".
+
+**Orquestração em `/gui` (desde 01/12/2026).** Seção `#orquestra`, logo depois do Perfil: o diferencial que o Gui
+quer destacar (fullstack pleno focado em IA e orquestração de agentes). Cinco demandas reais (cena de série, nota
+fiscal, aluno do Kashi, radar do Hermes, página a partir do Instagram); cada uma é um `ol.orq__log` com `li[data-n]`
+apontando para os nós `.orq__no[data-n]` da malha. O `orquestra()` do `gui.js` desenha o fio entre os centros dos nós
+(stroke-dashoffset, sem plugin), revezando as demandas enquanto a seção está na tela; um clique assume o controle.
+Sem JS ou com movimento reduzido, tudo fica aceso (`.is-vivo` é quem autoriza apagar). Abaixo, as "camadas da
+estrutura" (agentes, skills próprias, prompts, bancos, máquinas virtuais, open source). Regra: fluxo novo só entra
+quando roda em caso real. Menu: saiu "Resultados" (a seção continua na página) para caber "Orquestração".
+Links conferidos em 01/12/2026 por um job do GitHub Actions (o ramo `claude/checagem-links-temp` pode ser apagado):
+o que não abriu ficou sem clique (Gabriela Seleme, brazukaclub.com e cinco sites da grade da raiz).
 
 **Partículas em `/gui`.** O canvas `#gl` é fixo e fica atrás da página inteira
 (`z-index: -1`), por isso o `body` do currículo não tem fundo (só o `html`) e as
