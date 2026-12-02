@@ -100,7 +100,8 @@ passo para regerar estão em `gui/_src/` (fora do deploy), e o DNA visual
 cases: nenhum número sem estar no cofre ou numa fonte pública.
 
 **Capa e retrato em `/gui`.** Desde 27/10/2026 a capa não tem foto: à direita do nome fica um
-globo de partículas (Three.js) com os lugares dos clientes acesos e rotas Brasil ↔ EUA. A caixa
+globo de partículas (Three.js) com os lugares dos clientes acesos e rotas Brasil ↔ EUA (São Paulo entrou em
+02/12/2026, onde ficam a FJU e outros projetos; os rótulos de SP e SC se afastam no CSS porque os pontos são vizinhos). A caixa
 `.hero__globo` só reserva o lugar; o `medirCaixa()` do `hero3d.src.js` mede essa caixa e põe o globo
 nela (mexeu no tamanho da caixa no CSS, o globo acompanha). Os pontos de terra vêm de
 `_src/terra.js`, gerado por `_src/terra.mjs` a partir do world-atlas. A foto (a de camisa preta,
