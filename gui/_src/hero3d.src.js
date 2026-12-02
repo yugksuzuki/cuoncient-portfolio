@@ -311,6 +311,34 @@ function fLinha(n) {
   });
 }
 
+// película em pé (a série é 9:16): duas bordas, duas fileiras de perfurações e três quadros;
+// o do meio aceso, com o triângulo de play. A fita ondula em profundidade.
+function fFilme(n) {
+  const W = 0.6, H = 1.08, FUROS = 13;
+  const onda = (y) => Math.sin(y * 2.2) * 0.16;
+  const quadros = [0.68, 0, -0.68];
+  return forma(n, () => {
+    const q = Math.random();
+    let x, y, c = 0;
+    if (q < 0.18) { // bordas da fita
+      x = (Math.random() < 0.5 ? -W : W) + gauss() * 0.006; y = rnd(-H, H);
+    } else if (q < 0.42) { // perfurações
+      const lado = Math.random() < 0.5 ? -1 : 1;
+      const k = (Math.random() * FUROS) | 0;
+      const [px, py] = contornoArredondado(0.032, 0.05, 0.012);
+      x = lado * (W - 0.08) + px; y = -H + (k + 0.5) * (2 * H / FUROS) + py;
+    } else if (q < 0.86) { // contorno dos quadros
+      const k = (Math.random() * 3) | 0;
+      const [px, py] = contornoArredondado(0.4, 0.3, 0.03);
+      x = px + gauss() * 0.004; y = quadros[k] + py + gauss() * 0.004; c = k === 1 ? 1 : 0.05;
+    } else { // play no quadro do meio
+      const u = Math.random(), v = Math.random() * (1 - u);
+      x = -0.08 + u * 0.2; y = (v - (1 - u) / 2) * 0.24; c = 1;
+    }
+    return [x, y, onda(y) + gauss() * 0.02, c];
+  });
+}
+
 function fCubo(n) {
   const L = 6;
   return forma(n, () => {
@@ -473,6 +501,7 @@ const SECOES = {
   perfil: { forma: 'suzuki', giro: 0 },
   apps: { forma: 'celular', giro: 0 },
   ia: { forma: 'rede', giro: 0.28 },
+  video: { forma: 'filme', giro: 0.22 },
   agenda: { forma: 'relogio', giro: 0 },
   cuoncient: { forma: 'marca', giro: 0 },
   resultado: { forma: 'medidores', giro: 0 },
@@ -483,7 +512,7 @@ const SECOES = {
   contato: { forma: 'carimbo', giro: 0 }
 };
 
-const ALFA_SECAO = { ia: 0.62, stack: 0.4, cuoncient: 0.8, trajetoria: 0.6 };
+const ALFA_SECAO = { ia: 0.62, video: 0.42, stack: 0.4, cuoncient: 0.8, trajetoria: 0.6 };
 
 // medidas que a seção "ao vivo" e o raio-X leem
 const medidas = { fps: 0, pontos: 0, chamadas: 0, forma: '', webgl: '' };
@@ -578,7 +607,7 @@ function iniciar() {
   const preso = { v: 1 };
 
   // ---------------------------------------------------------- catálogo de formas
-  const formas = { marca, globo, celular: fCelular(N), rede: fRede(N), medidores: fMedidores(N), linha: fLinha(N), cubo: fCubo(N), enso: fEnso(N) };
+  const formas = { marca, globo, celular: fCelular(N), rede: fRede(N), medidores: fMedidores(N), linha: fLinha(N), filme: fFilme(N), cubo: fCubo(N), enso: fEnso(N) };
   const formaDe = (nome) => {
     if (nome === 'relogio') return fRelogio(N); // a hora certa toda vez que a agenda aparece
     return formas[nome] || null;

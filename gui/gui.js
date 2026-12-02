@@ -277,7 +277,7 @@
 
   /* ------------------------------------------------------------ sistemas */
   function contarSistemas() {
-    var n = $$('.sis:not(.is-off)').length;
+    var n = $$('#sistemas .sis:not(.is-off)').length;
     var el = $('.js-nsis');
     if (el) {
       el.textContent = n;
@@ -306,7 +306,7 @@
       b.addEventListener('click', function () {
         var f = b.dataset.filtro;
         botoes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        var itens = $$('.sis');
+        var itens = $$('#sistemas .sis');
         var estado = (temGsap && window.Flip && !reduz) ? Flip.getState(itens) : null;
         itens.forEach(function (li) {
           var tags = (li.dataset.tags || '').split(' ');
@@ -646,7 +646,8 @@
       var moverInd = function () {
         var a = $('.bar__nav a.is-aqui');
         if (!a || !nav.offsetWidth) { gsap.to(ind, { opacity: 0, duration: 0.2 }); return; }
-        gsap.to(ind, { x: a.offsetLeft + 10, width: a.offsetWidth - 20, opacity: 1, duration: reduz ? 0 : 0.55, ease: 'expo.out' });
+        var pad = parseFloat(getComputedStyle(a).paddingLeft) || 0; // 10 px, ou 6 px na barra apertada
+        gsap.to(ind, { x: a.offsetLeft + pad, width: a.offsetWidth - pad * 2, opacity: 1, duration: reduz ? 0 : 0.55, ease: 'expo.out' });
       };
       new MutationObserver(moverInd).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
       window.addEventListener('resize', moverInd);
@@ -843,6 +844,58 @@
         onToggle: function (st) { if (st.isActive) tl.play(); else tl.pause(); }
       });
     });
+  }
+
+  /* --------------------------------------------- vídeo: a mesa de montagem */
+  // O cursor percorre as seis etapas conforme a rolagem (scrub). O estado inicial do HTML é tudo aceso;
+  // só depois que o GSAP pinta o primeiro quadro a mesa ganha .is-vivo e pode apagar os blocos.
+  function video() {
+    var mesa = $('.mesa');
+    if (!mesa || !temGsap || reduz || !window.ScrollTrigger) return;
+    var cursor = $('.mesa__cursor', mesa), area = $('.mesa__area', mesa);
+    var blocos = $$('.mesa__b', mesa), etapas = $$('.etapa');
+    var ultima = -1;
+    function pintar(p) {
+      var w = area.offsetWidth;
+      cursor.style.transform = 'translateX(' + (p * w).toFixed(1) + 'px)';
+      var e = Math.min(6, Math.floor(p * 6) + 1); // etapa sob o cursor, de 1 a 6
+      if (p <= 0.001) e = 0;
+      if (e === ultima) return;
+      ultima = e;
+      blocos.forEach(function (b) {
+        var n = +b.dataset.e;
+        b.classList.toggle('is-on', n <= e);
+        b.classList.toggle('is-agora', n === e);
+      });
+      etapas.forEach(function (li) { li.classList.toggle('is-agora', +li.dataset.e === e); });
+    }
+    ScrollTrigger.create({
+      trigger: mesa, start: 'top 72%', endTrigger: '.etapas', end: 'bottom 55%', scrub: 0.5,
+      onUpdate: function (st) { pintar(st.progress); },
+      onRefresh: function (st) { ultima = -1; pintar(st.progress); }
+    });
+    pintar(0);
+    mesa.classList.add('is-vivo');
+
+    // nomes dos modelos embaralham uma vez quando a tabela entra
+    var tabela = $('.modelos');
+    if (tabela && window.ScrambleTextPlugin) {
+      gsap.registerPlugin(ScrambleTextPlugin);
+      ScrollTrigger.create({
+        trigger: tabela, start: 'top 80%', once: true,
+        onEnter: function () {
+          $$('.modelo__n', tabela).forEach(function (el, i) {
+            gsap.to(el, { duration: 0.9, delay: i * 0.1, ease: 'none',
+              scrambleText: { text: el.textContent, chars: '0123456789ABCDEFGHKMX-.', speed: 0.6, revealDelay: 0.2 } });
+          });
+        }
+      });
+    }
+    // cartões de produção: o + gira uma vez, como nos agentes
+    var lista = $('.sistemas--video');
+    if (lista) ScrollTrigger.create({ trigger: lista, start: 'top 80%', once: true, onEnter: function () {
+      gsap.fromTo($$('.sis__mais i', lista), { rotation: 0 }, { rotation: 180, duration: 0.9, ease: 'power3.inOut', stagger: 0.07, clearProps: 'transform' });
+    } });
   }
 
   /* ------------------------------------------------- perfil: o retrato abre */
@@ -1125,6 +1178,7 @@
     movimento();
     idiomas();
     fluxos();
+    video();
     perfil();
     raioX();
     aoVivo();

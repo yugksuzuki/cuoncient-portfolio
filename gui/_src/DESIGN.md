@@ -3,6 +3,7 @@
 > Página: suzuki.cuoncient.com, também em cuoncient.com/guilhermesuzuki e cuoncient.com/gui.
 > Fonte da verdade do visual. Mudou um token, um movimento ou uma regra aqui? Mude no código também, e vice-versa.
 > Revisado em 27/10/2026: paleta grafite e azul-aço, capa sem foto (globo em Three.js), seção Perfil, raio-X e painel medido ao vivo. Conferido com `impeccable detect` (0 achados no computador e no celular), axe-core (0 violações) e varredura de CLS.
+> Revisado em 01/12/2026: seção Vídeo com IA (mesa de montagem, etapas, modelos, produções), agentes do Hermes, partícula "filme", reel de 21,5 s. Conferido com `impeccable detect` 4.13 (0 achados em 390, 1280 e 1920 px, PT e EN), axe-core (0 violações em PT e EN) e sem rolagem horizontal de 320 a 1920 px.
 
 ## O que a página precisa fazer
 
@@ -55,8 +56,8 @@ No PDF o acento vira `#2e4d70` sobre o papel branco.
 - Listas com fio de 1 px (`linha`), sem cartões. Hierarquia por tamanho e largura de letra, não por caixa.
 - Numeração só onde há sequência real (linha do tempo). Sistemas e apps não levam número.
 - Faixas `sumi-2` alternam com o fundo para separar blocos longos sem precisar de borda.
-- **"Como funciona"** nos 14 sistemas (27/10, o Gui achou o + discreto demais): uma pílula azul-aço translúcida com o texto e um + num círculo cheio de 32 px. No hover e aberta, a pílula enche e o + vira ×. Abaixo de 560 px o texto fica só para leitor de tela e sobra o círculo, que ainda é o elemento mais claro da linha.
-- Menu: Perfil, Aplicativos, Agentes de IA, Resultados, Experiência e Competências, a partir de 1200 px (Cuoncient e Formação continuam na página, fora do menu).
+- **"Como funciona"** nos 15 sistemas (e nos 3 cartões de vídeo) (27/10, o Gui achou o + discreto demais): uma pílula azul-aço translúcida com o texto e um + num círculo cheio de 32 px. No hover e aberta, a pílula enche e o + vira ×. Abaixo de 560 px o texto fica só para leitor de tela e sobra o círculo, que ainda é o elemento mais claro da linha.
+- Menu: Perfil, Aplicativos, Agentes de IA, Vídeo com IA, Resultados, Experiência e Competências, a partir de 1200 px (Cuoncient e Formação continuam na página, fora do menu). Com sete itens, de 1200 a 1359 px a barra aperta só a respiração (gap 16 px e links com 6 px de lado); medido em PT, que é o idioma mais longo aqui, com a Archivo carregada. O traço da seção atual lê o padding do link, então acompanha os dois regimes.
 
 
 ## Assinatura
@@ -87,6 +88,7 @@ Uma regra do Impeccable (animate) guia tudo: movimento explica estado ou é o ú
 | Parede dos 55 sites | três fileiras em sentidos opostos **presas à rolagem** (scrub): parou de rolar, a parede para. Antes era uma marquise automática | volume como argumento, no ritmo de quem lê |
 | Resultados | o número antigo é riscado antes do novo; os medidores contam de "antes" até "depois" | antes e depois |
 | Idiomas | a barra de nível cresce e o nome embaralha | quatro alfabetos, quatro níveis |
+| Vídeo com IA | a mesa de montagem: o cursor de reprodução percorre as seis etapas presas à rolagem (scrub), acende os blocos por onde passa e marca a etapa correspondente na lista; os nomes dos modelos embaralham uma vez | o processo de produção funcionando, na ordem real |
 | Linha do tempo | o fio se desenha com a rolagem (DrawSVG) | sequência real |
 | 芸術×技術 | o kanji aparece de cima para baixo, preso à rolagem | tinta |
 | Fecho | as linhas do convite sobem por trás de uma máscara (SplitText) | última frase |
@@ -97,7 +99,7 @@ Uma regra do Impeccable (animate) guia tudo: movimento explica estado ou é o ú
 
 Ferramentas: GSAP 3.15 (ScrollTrigger, SplitText, ScrambleText, Flip, DrawSVG), Lenis 1.3, Three.js 0.186, axe-core 4.14 (sob demanda). Tudo auto-hospedado em `/gui/vendor`.
 
-O reel de 18 s (`reel-guilherme-keidi-suzuki.mp4`) é HTML + GSAP renderizado com HyperFrames, com as mesmas cores e fontes. A fonte está em `_src/reel.html`.
+O reel de 21,5 s (`reel-guilherme-keidi-suzuki.mp4`, cena "Vídeo com IA" com a mesa de montagem em miniatura desde 01/12/2026) é HTML + GSAP renderizado com HyperFrames, com as mesmas cores e fontes. A fonte está em `_src/reel.html`.
 
 
 ## Partículas
@@ -113,6 +115,7 @@ O reel de 18 s (`reel-guilherme-keidi-suzuki.mp4`) é HTML + GSAP renderizado co
 | Automações | relógio | marca a hora de Brasília; bem apagado atrás da agenda |
 | Cuoncient | a marca | |
 | Resultados | três anéis | 71, 80 e 98 em azul |
+| Vídeo com IA | película em pé com três quadros e o play aceso | 9:16, o formato da série; apagada (0,42) atrás da mesa |
 | Experiência | linha de crescimento | mais apagada, passa atrás dos cargos |
 | Formação | 学 (aprender) | |
 | Competências | grade cúbica 7×7×7 | bem apagada atrás do painel ao vivo |
@@ -183,7 +186,7 @@ Ficou de propósito: os medidores circulares. Eles repetem o formato do PageSpee
 
 ## Impressão
 
-O PDF é a mesma página com `@media print`: papel branco, 4 páginas A4, sem capa animada, perfil, agenda, parede, fluxos, painel ao vivo nem reel. O 鈴木 恵二 aparece ao lado do nome, o rosto em 40 pt e um QR code de `suzuki.cuoncient.com` no canto direito do cabeçalho. Gerado com Playwright (`emulateMedia print`, A4) em PT e EN; antes de imprimir, o script tira o `loading="lazy"` do avatar.
+O PDF é a mesma página com `@media print`: papel branco, 5 páginas A4 (eram 4 até a seção de vídeo; as seis etapas viram uma linha e a mesa some), sem capa animada, perfil, agenda, parede, fluxos, painel ao vivo nem reel. O 鈴木 恵二 aparece ao lado do nome, o rosto em 40 pt e um QR code de `suzuki.cuoncient.com` no canto direito do cabeçalho. Gerado com Playwright (`emulateMedia print`, A4) em PT e EN; antes de imprimir, o script rola a página inteira (para as animações de entrada terminarem: sem isso os cases saíam em branco) e tira o `loading="lazy"` do avatar.
 
 
 ## Contato salvo e cabeçalhos
