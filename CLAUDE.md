@@ -203,7 +203,7 @@ que abre duas opções: **Currículo, 2 páginas** (`cv-guilherme-keidi-suzuki.p
 vagas, em três partes: dados pessoais e formação, conhecimento técnico e experiência com empresa e data) e
 **Currículo completo, 6 páginas** (os PDFs gerados da própria página). O CV de 2 páginas não sai da página: tem o
 conteúdo próprio em `gui/_src/cv.mjs` (rode `TOOLS=/home/claude/tools node gui/_src/cv.mjs`). Mudou experiência,
-cargo ou contato? Mude nos dois lugares. O início de "Desenvolvimento próprio" (2024) ainda precisa ser confirmado pelo Gui.
+cargo ou contato? Mude nos dois lugares. "Desenvolvimento próprio" começa em 2022 (confirmado pelo Gui em 02/12/2026).
 
 **Sem nome de plataforma de terceiros em `/gui`.** Pedido do Gui em 27/10/2026: nada de "Wix" na
 página, no PDF ou no reel. A fase antiga é "sites em plataformas externas" e a virada, "migrei a agência
