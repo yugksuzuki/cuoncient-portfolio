@@ -2,7 +2,7 @@
    Uma tela fixa atrás de todo o conteúdo. As mesmas partículas mudam de desenho conforme
    a seção que está na tela:
      capa        um globo pontilhado (os continentes, do Natural Earth) virado para as Américas,
-                 com os estados dos clientes acesos e três rotas Brasil ↔ EUA correndo por cima
+                 com os estados dos clientes acesos e quatro rotas Brasil ↔ EUA correndo por cima
                  (uma segunda nuvem de pontos com shader próprio). Os nomes dos lugares são HTML
                  preso aos pontos 3D a cada quadro. Clicar troca para 鈴木, a marca e 恵二;
                  arrastar gira
@@ -135,9 +135,10 @@ const CIDADES = [
   { id: 'fl', lat: 26.1, lon: -80.2 },  // Couponlandia
   { id: 'go', lat: -16.7, lon: -49.3 }, // BR Oxigênio
   { id: 'pr', lat: -24.3, lon: -50.6 }, // Center Conveniência
+  { id: 'sp', lat: -23.55, lon: -46.63 }, // São Paulo: Força Jovem Universal e outros projetos
   { id: 'sc', lat: -27.2, lon: -48.6 }  // DUACT e V.BIKE
 ];
-const ARCOS = [['sc', 'ma'], ['pr', 'fl'], ['go', 'ma']];
+const ARCOS = [['sc', 'ma'], ['pr', 'fl'], ['go', 'ma'], ['sp', 'fl']];
 let terraCache = null;
 function terra() {
   if (terraCache) return terraCache;

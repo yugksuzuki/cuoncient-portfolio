@@ -71,7 +71,7 @@ Uma regra do Impeccable (animate) guia tudo: movimento explica estado ou é o ú
 | Onde | O que | Por quê |
 |---|---|---|
 | Página inteira | 11 mil partículas (7 mil no celular) numa tela fixa atrás de todo o conteúdo; na capa formam o globo, em cada seção mudam de desenho (ver Partículas) | o fio que atravessa a página |
-| Capa, globo | os continentes em pontos (Natural Earth), virados para as Américas; os estados dos clientes acesos em azul; três rotas Brasil ↔ EUA se desenham na entrada e um pulso corre por elas sem parar; o lado de trás do globo apaga | onde o trabalho acontece, com dado real |
+| Capa, globo | os continentes em pontos (Natural Earth), virados para as Américas; os estados dos clientes acesos em azul (São Paulo entrou em 02/12/2026: FJU e outros projetos); quatro rotas Brasil ↔ EUA se desenham na entrada e um pulso corre por elas sem parar; o lado de trás do globo apaga | onde o trabalho acontece, com dado real |
 | Capa, nomes dos lugares | HTML preso aos pontos 3D a cada quadro (projeção da câmera), some quando o ponto vai para trás do globo | Three.js e DOM juntos |
 | Capa, clique e arraste | clicar troca o desenho (globo → 鈴木 → marca → 恵二) com uma explosão no ponto clicado; arrastar gira com inércia e volta sozinho | interação real com o 3D |
 | Capa, botão | "Trocar o desenho" faz a mesma troca pelo teclado, e o nome da forma embaralha (ScrambleText) | acesso sem mouse |
