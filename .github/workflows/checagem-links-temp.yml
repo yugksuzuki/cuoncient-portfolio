@@ -6,9 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          set +e
           while read u; do
             r=$(curl -sS -L --max-time 25 -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/130" -o /tmp/b.html -w "%{http_code} %{url_effective}" "$u" 2>&1 | tail -1)
             t=$(grep -o -i "<title>[^<]*" /tmp/b.html 2>/dev/null | head -1 | cut -c8-80)
-            w=$(grep -c -i "isn't connected\|site not found\|ConnectYourDomain\|não está conectado\|wixsite.*404\|This site was designed with" /tmp/b.html 2>/dev/null)
-            echo "RES|$u|$r|$t|$w"
+            echo "RES|$u|$r|$t"
           done < .github/urls-checagem.txt
