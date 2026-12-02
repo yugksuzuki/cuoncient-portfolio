@@ -93,7 +93,7 @@ celular, sem media query. O `min()` é o que segura os 320px.
 Página própria em `gui/` (cuoncient.com/gui), separada do portfólio: não usa o
 `styles.css` nem o `script.js` da raiz. Lá dentro, Tailwind compilado, GSAP
 (ScrollTrigger, SplitText, ScrambleText, Flip, DrawSVG), Lenis e Three.js, todos
-auto-hospedados, mais os PDFs (PT e EN, 6 páginas cada), a imagem de
+auto-hospedados, mais os PDFs (PT e EN, 7 páginas cada), a imagem de
 compartilhamento e um reel de 21,5 s feito em HyperFrames. A fonte e o passo a
 passo para regerar estão em `gui/_src/` (fora do deploy), e o DNA visual
 (cores, tipo, movimento, regras) está em `gui/_src/DESIGN.md`. Mesma regra dos
@@ -144,6 +144,13 @@ estrutura" (agentes, skills próprias, prompts, bancos, máquinas virtuais, open
 quando roda em caso real. Menu: saiu "Resultados" (a seção continua na página) para caber "Orquestração".
 Links conferidos em 01/12/2026 por um job do GitHub Actions (o ramo `claude/checagem-links-temp` pode ser apagado):
 o que não abriu ficou sem clique (Gabriela Seleme, brazukaclub.com e cinco sites da grade da raiz).
+
+**Ordem e foco desde 02/12/2026.** Perfil → Orquestração → Vídeo, cinema e criativos → Aplicativos → Agentes…
+O Gui pediu foco em IA e criação de conteúdo (séries verticais/novelas, curtas, anúncios, reels). A seção de vídeo
+abre com os quatro formatos e as ferramentas criativas. FJU: o site roda na infraestrutura da igreja (Kubernetes,
+banco próprio, GitLab), sem link público por enquanto; o SUPERA é interno (sem link, tem dados pessoais); o Quiz
+tem link (quiz-gray-five.vercel.app). Foccus e o domínio novo da Gabriela (gseleme.com.br) entram sem link até
+publicarem.
 
 **Partículas em `/gui`.** O canvas `#gl` é fixo e fica atrás da página inteira
 (`z-index: -1`), por isso o `body` do currículo não tem fundo (só o `html`) e as

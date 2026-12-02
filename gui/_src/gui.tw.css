@@ -370,6 +370,9 @@
   .camadas li { border-top: 1px solid var(--color-linha-forte); padding: 18px 0 22px; display: grid; gap: 8px; align-content: start; }
   .camadas b { font-size: 20px; font-weight: 580; letter-spacing: -0.01em; font-variation-settings: "wdth" 90; }
   .camadas span { font-size: 15.5px; color: var(--color-nevoa); line-height: 1.65; }
+  .camadas--formatos { margin: -8px 0 20px; }
+  @media (min-width: 1100px) { .camadas--formatos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .chips--video { margin: 0 0 56px; }
   .app__sig--quiz { display: inline-flex; gap: 10px; align-items: baseline; border: 1px dashed var(--color-linha-forte); border-radius: 8px; padding: 10px 16px; }
   .app__sig--quiz span:first-child { font-size: 30px; font-weight: 760; letter-spacing: -.02em; color: var(--color-ao-claro); }
   .app__sig--quiz span:last-child { font-size: 15px; color: var(--color-nevoa); }
