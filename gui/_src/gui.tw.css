@@ -99,6 +99,8 @@
   .bar__prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-ao); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
   .bar__tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
   @media (min-width: 1200px) { .bar__nav { display: flex; } .bar__tools { margin-left: 8px; } }
+  /* sete itens no menu (Vídeo com IA entrou em 01/12/2026): até 1359 px a barra aperta só a respiração entre os itens; medido em PT, o idioma mais longo aqui */
+  @media (min-width: 1200px) and (max-width: 1359px) { .bar__in { gap: 16px; } .bar__nav a { padding: 0 5px; } }
   @media (max-width: 520px) { .bar__tools .btn { display: none; } }
 
   .rx-wrap { position: relative; display: inline-flex; }
@@ -209,7 +211,7 @@
   .sec { position: relative; padding-block: 96px; }
   @media (min-width: 900px) { .sec { padding-block: 136px; } }
   .sec--perfil, .sec--ia, .sec--agenda, .sec--res, .sec--form, .sec--fim { background: color-mix(in oklab, var(--color-sumi-2) 45%, transparent); }
-  .sec--agenda { background: color-mix(in oklab, var(--color-sumi-3) 50%, transparent); }
+  .sec--agenda, .sec--orq { background: color-mix(in oklab, var(--color-sumi-3) 50%, transparent); }
   .sec--linha::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: var(--shell); height: 1px; background: var(--color-linha); }
   .sec__head { display: grid; gap: 22px; margin-bottom: 52px; }
   @media (min-width: 900px) { .sec__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 56px; margin-bottom: 72px; } }
@@ -330,6 +332,115 @@
   .chips { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .chips li { font-size: 13.5px; color: var(--color-nevoa); border: 1px solid var(--color-linha); border-radius: 999px; padding: 3px 12px; }
 
+  /* ---------- orquestração: a demanda percorre os agentes ----------
+     Sem JS (ou com movimento reduzido) os nós e a lista de etapas aparecem inteiros e acesos;
+     .is-vivo só entra quando o GSAP assume, e é ela que autoriza apagar o que ainda não rodou. */
+  .orq { display: grid; gap: 40px; margin-bottom: 96px; }
+  @media (min-width: 1000px) { .orq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } }
+  /* abaixo de 1000 px a malha fica entre os botões e a lista, para o percurso aparecer enquanto se lê */
+  @media (max-width: 999px) { .orq { gap: 28px; } .orq__lado { display: contents; } .orq__dem { order: 1; } .orq__malha { order: 2; } .orq__log { order: 3; margin-top: 0; } }
+  .orq__dem { display: flex; flex-wrap: wrap; gap: 8px; }
+  .orq__dem button { font: inherit; font-size: 15px; font-weight: 480; color: var(--color-nevoa); background: transparent; cursor: pointer; border: 1px solid var(--color-linha); border-radius: 999px; min-height: 44px; padding: 0 18px; transition: color .2s, border-color .2s, background-color .2s; }
+  .orq__dem button:hover { color: var(--color-papel); border-color: var(--color-linha-forte); }
+  .orq__dem button[aria-pressed="true"] { background: var(--color-papel); color: var(--color-sumi); border-color: var(--color-papel); }
+  .orq__log { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: passo; }
+  .orq__log li { counter-increment: passo; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid var(--color-linha); font-size: 16px; line-height: 1.55; color: var(--color-nevoa); transition: opacity .35s, color .35s; }
+  .orq__log li::before { content: counter(passo, decimal-leading-zero); position: absolute; left: 0; top: 13px; font-size: 13px; color: var(--color-ao-claro); font-variant-numeric: tabular-nums; }
+  .orq__log li b { color: var(--color-papel); font-weight: 600; margin-right: 4px; }
+  /* etapa ainda não executada fica em gin (5,9:1), não em opacidade: o contraste continua passando */
+  .orq.is-vivo .orq__log li, .orq.is-vivo .orq__log li b { color: var(--color-gin); }
+  .orq.is-vivo .orq__log li.is-feito { color: var(--color-nevoa); }
+  .orq.is-vivo .orq__log li.is-feito b, .orq.is-vivo .orq__log li.is-agora b { color: var(--color-papel); }
+  .orq.is-vivo .orq__log li.is-agora { color: var(--color-papel); }
+  .orq.is-vivo .orq__log li.is-agora::before { color: var(--color-branco); }
+  .orq__malha { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 640px) { .orq__malha { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+  .orq__fios { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+  .orq__fio { fill: none; stroke: var(--color-ao-claro); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+  .orq__tk { fill: var(--color-branco); }
+  .orq__no { position: relative; z-index: 1; display: grid; place-items: center; min-height: 52px; padding: 8px 10px; text-align: center; font-size: 13.5px; font-weight: 500; line-height: 1.25;
+    color: var(--color-papel); background: var(--color-sumi-3); border: 1px solid var(--color-linha-forte); border-radius: 10px; }
+  /* sem transição de cor no nó: no meio da troca o texto escuro ficava sobre um fundo ainda escuro (contraste abaixo de 4,5) */
+  .orq__no--hub { grid-column: 1 / -1; min-height: 60px; font-size: 16px; font-weight: 620; border-color: var(--color-ao); margin-bottom: 14px; }
+  .orq.is-vivo .orq__no { color: var(--color-gin); }
+  .orq.is-vivo .orq__no--hub, .orq.is-vivo .orq__no.is-on { color: var(--color-papel); border-color: var(--color-ao); background: color-mix(in oklab, var(--color-ao) 18%, var(--color-sumi-3)); }
+  .orq.is-vivo .orq__no.is-agora { color: var(--color-sumi); background: var(--color-ao-claro); border-color: var(--color-ao-claro); }
+  .camadas { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 0 32px; }
+  @media (min-width: 700px) { .camadas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .camadas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .camadas li { border-top: 1px solid var(--color-linha-forte); padding: 18px 0 22px; display: grid; gap: 8px; align-content: start; }
+  .camadas b { font-size: 20px; font-weight: 580; letter-spacing: -0.01em; font-variation-settings: "wdth" 90; }
+  .camadas span { font-size: 15.5px; color: var(--color-nevoa); line-height: 1.65; }
+  .camadas--formatos { margin: -8px 0 20px; }
+  @media (min-width: 1100px) { .camadas--formatos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .chips--video { margin: 0 0 56px; }
+  .app__sig--quiz { display: inline-flex; gap: 10px; align-items: baseline; border: 1px dashed var(--color-linha-forte); border-radius: 8px; padding: 10px 16px; }
+  .app__sig--quiz span:first-child { font-size: 30px; font-weight: 760; letter-spacing: -.02em; color: var(--color-ao-claro); }
+  .app__sig--quiz span:last-child { font-size: 15px; color: var(--color-nevoa); }
+  .prod__sig--golive { display: flex; flex-wrap: wrap; gap: 6px; max-width: 300px; }
+  .prod__sig--golive span { font-size: 13px; color: var(--color-papel); border: 1px solid var(--color-ao); border-radius: 6px; padding: 4px 10px 4px 26px; position: relative; }
+  .prod__sig--golive span::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 4px; border-left: 2px solid var(--color-ao-claro); border-bottom: 2px solid var(--color-ao-claro); transform: translateY(-70%) rotate(-45deg); }
+  .prod__dev, .app__dev { display: inline-block; margin-left: 6px; padding: 1px 8px; font-size: 12.5px; color: var(--color-gin); border: 1px solid var(--color-linha-forte); border-radius: 999px; text-decoration: none; vertical-align: middle; }
+  .prod__url.prod__url--off { text-decoration: none; color: var(--color-gin); }
+
+  /* ---------- vídeo com IA: a mesa de montagem ----------
+     O cursor de reprodução é um número só (--p, 0 a 1) escrito pelo ScrollTrigger.
+     O padrão é tudo aceso: sem JS, sem GSAP ou com movimento reduzido, a mesa aparece inteira.
+     A classe .is-vivo só entra quando o GSAP pinta o primeiro estado; é ela que autoriza apagar blocos. */
+  .mesa { --rot: 64px; position: relative; display: grid; gap: 6px; margin: 0 0 40px; padding: 30px 0 6px; font-size: 13px; }
+  @media (min-width: 640px) { .mesa { --rot: 84px; } }
+  .mesa__regua { position: absolute; top: 0; left: var(--rot); right: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); color: var(--color-gin); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .mesa__regua span { padding-left: 6px; border-left: 1px solid var(--color-linha-forte); line-height: 18px; }
+  .mesa__f { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); align-items: center; }
+  .mesa__rot { color: var(--color-gin); font-weight: 520; font-size: 12.5px; }
+  .mesa__t { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3px; height: 34px; border-radius: 6px; background: var(--color-trilho); }
+  .mesa__b { display: flex; align-items: center; min-width: 0; height: 100%; padding: 0 8px; border-radius: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font-weight: 520; font-size: 12.5px; color: var(--color-sumi); background: var(--color-ao-claro); border: 1px solid var(--color-ao-claro);
+    transition: background-color .35s, color .35s, border-color .35s, opacity .35s; }
+  .mesa__b--fino { height: 55%; align-self: center; }
+  @media (max-width: 639px) { .mesa__b { font-size: 0; padding: 0; } }
+  .mesa.is-vivo .mesa__b { background: transparent; color: var(--color-gin); border-color: var(--color-linha-forte); }
+  .mesa.is-vivo .mesa__b.is-on { background: var(--veu-ao-forte); color: var(--color-papel); border-color: var(--color-ao); }
+  .mesa.is-vivo .mesa__b.is-agora { background: var(--color-ao-claro); color: var(--color-sumi); border-color: var(--color-ao-claro); }
+  .mesa__area { position: absolute; top: 22px; bottom: 0; left: var(--rot); right: 0; pointer-events: none; }
+  .mesa__cursor { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--color-papel); opacity: 0; will-change: transform; }
+  .mesa__cursor::before { content: ""; position: absolute; top: -6px; left: -4px; border: 5px solid transparent; border-top: 7px solid var(--color-papel); border-bottom: 0; }
+  .mesa.is-vivo .mesa__cursor { opacity: 1; }
+
+  .etapas { list-style: none; margin: 0 0 96px; padding: 0; display: grid; gap: 0 32px; }
+  @media (min-width: 700px) { .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .etapa { position: relative; border-top: 1px solid var(--color-linha-forte); padding: 18px 0 26px; min-width: 0; }
+  .etapa::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--color-ao-claro); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease-saida); }
+  .etapa.is-agora::before { transform: scaleX(1); }
+  .etapa__n { display: block; font-size: 13px; color: var(--color-ao-claro); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .etapa h3 { margin: 6px 0 0; font-size: 21px; font-weight: 580; letter-spacing: -.01em; line-height: 1.2; font-variation-settings: "wdth" 90; }
+  .etapa p { margin: 8px 0 0; font-size: 15.5px; color: var(--color-nevoa); line-height: 1.65; }
+  .etapa p.etapa__f { font-size: 13.5px; color: var(--color-gin); }
+
+  .modelos { width: 100%; margin: 24px 0 0; border-collapse: collapse; font-size: 15.5px; }
+  .modelos thead th { text-align: left; font-size: 13px; font-weight: 520; color: var(--color-gin); padding: 0 16px 10px 0; }
+  .modelos tbody tr { border-top: 1px solid var(--color-linha); }
+  .modelos tbody tr:last-child { border-bottom: 1px solid var(--color-linha); }
+  .modelos tbody th, .modelos td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; font-weight: 400; }
+  .modelos tbody th { width: 22%; }
+  .modelos td:nth-child(2) { width: 24%; color: var(--color-gin); }
+  .modelos td:last-child { color: var(--color-nevoa); line-height: 1.6; padding-right: 0; }
+  .modelo__uso { display: block; max-width: 60ch; }
+  .modelo__n { font-size: 21px; font-weight: 580; letter-spacing: -.01em; font-variation-settings: "wdth" 86; white-space: nowrap; }
+  .modelos .is-escolhido .modelo__n { color: var(--color-ao-claro); }
+  .modelos .is-escolhido td:last-child { color: var(--color-papel); }
+  @media (max-width: 699px) {
+    .modelos thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .modelos, .modelos tbody, .modelos tr, .modelos th, .modelos td { display: block; width: auto !important; }
+    .modelos tbody tr { padding: 16px 0; }
+    .modelos tbody th, .modelos td { padding: 0; }
+    .modelos td { margin-top: 4px; }
+  }
+  .sub--video { margin-top: 96px; }
+  .sistemas--video .sis__nome { font-size: clamp(25px, 2.6vw, 34px); }
+  .nota a { color: var(--color-ao-claro); text-underline-offset: 3px; }
+
   /* ---------- agenda: o trilho é uma régua de 24 h ---------- */
   .semana { position: relative; display: grid; gap: 6px; padding-top: 30px; }
   .semana__horas { position: absolute; top: 0; left: 52px; right: 0; height: 22px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--color-gin); font-variant-numeric: tabular-nums; }
@@ -368,7 +479,7 @@
 
   .frentes { list-style: none; margin: 24px 0 96px; padding: 0; display: grid; gap: 0 24px; }
   @media (min-width: 700px) { .frentes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .frentes { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .frentes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .frentes li { border-top: 1px solid var(--color-linha-forte); padding: 18px 0 20px; display: grid; gap: 8px; align-content: start; }
   .frentes b { font-size: 21px; font-weight: 580; letter-spacing: -0.01em; font-variation-settings: "wdth" 90; }
   .frentes span { font-size: 15.5px; color: var(--color-nevoa); line-height: 1.65; }
@@ -459,6 +570,7 @@
   .linha time { font-weight: 650; font-size: 20px; font-variation-settings: "wdth" 75; letter-spacing: -.01em; color: var(--color-ao-claro); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .linha__ano time { color: var(--color-gin); }
   .linha p { margin: 0; color: var(--color-nevoa); max-width: 64ch; }
+  .linha__onde { display: block; font-weight: 560; font-size: 14px; color: var(--color-papel); letter-spacing: .01em; margin-bottom: 2px; }
 
   /* ---------- formação e idiomas ---------- */
   .formacao { margin: 0 0 72px; display: grid; }
@@ -511,7 +623,7 @@
   .stack div { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--color-linha); }
   @media (min-width: 900px) { .stack div { grid-template-columns: 260px minmax(0, 1fr); gap: 24px; } }
   .stack dt { font-weight: 580; }
-  .stack dd { margin: 0; color: var(--color-nevoa); }
+  .stack dd { margin: 0; color: var(--color-nevoa); max-width: 60ch; }
 
   /* ---------- como ---------- */
   .como { display: grid; gap: 40px; }
@@ -578,7 +690,7 @@
   :root { color-scheme: light; }
   html, body { background: var(--p-papel) !important; color: var(--p-tinta) !important; font-size: 9pt; line-height: 1.35; font-weight: 400; }
   #agenda, #contato, #perfil, .app-oferta, .parede, .parede-cab, .causas, .como__gloss, .filtros__n, .reel, .bar, .skip, .fundo-gl, .hero__mapa, .globo-rot, .rx-camada, .aovivo, .emuso, .stack__t, .fluxo, .hero__now, .filtros, .filtros__n, .sis__mais,
-  .semana, .semana__dica, .prod__sig, .app__sig, .apps__palco, .medidores svg, .linha__fio, .hero__cta, .como__kanji, .sec--fim .fim__p, .caso__media { display: none !important; }
+  .orq, .sec--orq .nota, .mesa, .sec--video .nota, .semana, .semana__dica, .prod__sig, .app__sig, .apps__palco, .medidores svg, .linha__fio, .hero__cta, .como__kanji, .sec--fim .fim__p, .caso__media { display: none !important; }
   .sec, .rodape { background: none !important; }
   .js .nome { visibility: visible !important; }
   .hero { min-height: 0; display: block; position: relative; }
@@ -645,6 +757,24 @@
   .caso__url { min-height: 0; margin: 0; font-size: 8.8pt; color: var(--p-acento); }
   .parede-cab { display: block; margin: 4pt 0 0; }
   .sub--prod { margin-top: 6pt; }
+  /* no papel, as seis etapas viram uma linha numerada; o detalhe fica nos cartões logo abaixo */
+  .etapas { margin: 2pt 0 4pt; display: block; }
+  .etapa { display: inline; border: 0; padding: 0; }
+  .etapa::before, .etapa p { display: none; }
+  .etapa__n { display: inline; font-size: 8pt; color: var(--p-acento); margin-right: 3pt; }
+  .etapa h3 { display: inline; white-space: nowrap; margin: 0 10pt 0 0; font-size: 9.2pt; color: var(--p-tinta); font-variation-settings: "wdth" 100; }
+  .modelos { margin: 2pt 0 0; font-size: 8.6pt; break-inside: avoid; }
+  .modelos thead th { font-size: 8pt; color: var(--p-fraco); padding: 0 6pt 2pt 0; }
+  .modelos tbody tr, .modelos tbody tr:last-child { border-top: 1px solid var(--p-regra); border-bottom: 0; }
+  .modelos tbody th, .modelos td { padding: 2pt 6pt 2pt 0; color: var(--p-sub) !important; }
+  .modelo__n { font-size: 9.4pt; color: var(--p-tinta) !important; font-variation-settings: "wdth" 100; }
+  .sub--video { margin-top: 6pt; }
+  .camadas { margin: 2pt 0 4pt; grid-template-columns: 1fr 1fr; gap: 0 14pt; }
+  .camadas li { border: 0; padding: 1.5pt 0; display: block; }
+  .camadas b { font-size: 9.6pt; color: var(--p-tinta); font-variation-settings: "wdth" 100; } .camadas b::after { content: ". "; }
+  .camadas span { font-size: 8.8pt; color: var(--p-sub); }
+  .prod__url--off { color: var(--p-fraco); }
+  .stack dd, .modelo__uso { max-width: none; }
   .prods { border: 0; margin-top: 2pt; }
   .prod { display: block; border-top: 1px solid var(--p-regra); break-inside: avoid; }
   .prod__a { padding: 3pt 0; gap: 1pt; display: block; }

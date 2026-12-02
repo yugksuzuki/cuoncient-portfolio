@@ -311,6 +311,51 @@ function fLinha(n) {
   });
 }
 
+// orquestrador: um nó central, doze agentes num anel inclinado, os raios que os ligam ao centro
+// e um anel externo; quatro agentes em azul, como uma demanda em andamento
+function fHub(n) {
+  const M = 12;
+  const ag = [];
+  for (let i = 0; i < M; i++) { const a = (i / M) * Math.PI * 2; ag.push([Math.cos(a) * 0.82, Math.sin(a) * 0.82 * 0.62, Math.sin(a) * 0.45]); }
+  const aceso = new Set([0, 3, 5, 8]);
+  return forma(n, () => {
+    const q = Math.random();
+    if (q < 0.14) return [gauss() * 0.1, gauss() * 0.1, gauss() * 0.1, 1]; // centro
+    if (q < 0.42) { const k = (Math.random() * M) | 0; const p = ag[k]; return [p[0] + gauss() * 0.05, p[1] + gauss() * 0.05, p[2] + gauss() * 0.05, aceso.has(k) ? 1 : 0.1]; }
+    if (q < 0.78) { const k = (Math.random() * M) | 0; const p = ag[k]; const u = Math.random(); return [p[0] * u, p[1] * u, p[2] * u, aceso.has(k) ? 0.6 : 0]; }
+    const a = Math.random() * Math.PI * 2; const r = 1.02 + gauss() * 0.012;
+    return [Math.cos(a) * r, Math.sin(a) * r * 0.62, Math.sin(a) * r * 0.55, 0];
+  });
+}
+
+// película em pé (a série é 9:16): duas bordas, duas fileiras de perfurações e três quadros;
+// o do meio aceso, com o triângulo de play. A fita ondula em profundidade.
+function fFilme(n) {
+  const W = 0.6, H = 1.08, FUROS = 13;
+  const onda = (y) => Math.sin(y * 2.2) * 0.16;
+  const quadros = [0.68, 0, -0.68];
+  return forma(n, () => {
+    const q = Math.random();
+    let x, y, c = 0;
+    if (q < 0.18) { // bordas da fita
+      x = (Math.random() < 0.5 ? -W : W) + gauss() * 0.006; y = rnd(-H, H);
+    } else if (q < 0.42) { // perfurações
+      const lado = Math.random() < 0.5 ? -1 : 1;
+      const k = (Math.random() * FUROS) | 0;
+      const [px, py] = contornoArredondado(0.032, 0.05, 0.012);
+      x = lado * (W - 0.08) + px; y = -H + (k + 0.5) * (2 * H / FUROS) + py;
+    } else if (q < 0.86) { // contorno dos quadros
+      const k = (Math.random() * 3) | 0;
+      const [px, py] = contornoArredondado(0.4, 0.3, 0.03);
+      x = px + gauss() * 0.004; y = quadros[k] + py + gauss() * 0.004; c = k === 1 ? 1 : 0.05;
+    } else { // play no quadro do meio
+      const u = Math.random(), v = Math.random() * (1 - u);
+      x = -0.08 + u * 0.2; y = (v - (1 - u) / 2) * 0.24; c = 1;
+    }
+    return [x, y, onda(y) + gauss() * 0.02, c];
+  });
+}
+
 function fCubo(n) {
   const L = 6;
   return forma(n, () => {
@@ -471,8 +516,10 @@ const ESCALA_CAPA = { globo: 0.5, suzuki: 0.44, keiji: 0.44, marca: 0.44 };
 // só as formas em 3D giram sem parar; as planas voltam de frente e só balançam
 const SECOES = {
   perfil: { forma: 'suzuki', giro: 0 },
+  orquestra: { forma: 'hub', giro: 0.18 },
   apps: { forma: 'celular', giro: 0 },
   ia: { forma: 'rede', giro: 0.28 },
+  video: { forma: 'filme', giro: 0.22 },
   agenda: { forma: 'relogio', giro: 0 },
   cuoncient: { forma: 'marca', giro: 0 },
   resultado: { forma: 'medidores', giro: 0 },
@@ -483,7 +530,7 @@ const SECOES = {
   contato: { forma: 'carimbo', giro: 0 }
 };
 
-const ALFA_SECAO = { ia: 0.62, stack: 0.4, cuoncient: 0.8, trajetoria: 0.6 };
+const ALFA_SECAO = { ia: 0.62, video: 0.42, orquestra: 0.34, stack: 0.4, cuoncient: 0.8, trajetoria: 0.6 };
 
 // medidas que a seção "ao vivo" e o raio-X leem
 const medidas = { fps: 0, pontos: 0, chamadas: 0, forma: '', webgl: '' };
@@ -578,7 +625,7 @@ function iniciar() {
   const preso = { v: 1 };
 
   // ---------------------------------------------------------- catálogo de formas
-  const formas = { marca, globo, celular: fCelular(N), rede: fRede(N), medidores: fMedidores(N), linha: fLinha(N), cubo: fCubo(N), enso: fEnso(N) };
+  const formas = { marca, globo, celular: fCelular(N), rede: fRede(N), medidores: fMedidores(N), linha: fLinha(N), filme: fFilme(N), hub: fHub(N), cubo: fCubo(N), enso: fEnso(N) };
   const formaDe = (nome) => {
     if (nome === 'relogio') return fRelogio(N); // a hora certa toda vez que a agenda aparece
     return formas[nome] || null;
