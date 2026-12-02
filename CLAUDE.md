@@ -93,7 +93,7 @@ celular, sem media query. O `min()` é o que segura os 320px.
 Página própria em `gui/` (cuoncient.com/gui), separada do portfólio: não usa o
 `styles.css` nem o `script.js` da raiz. Lá dentro, Tailwind compilado, GSAP
 (ScrollTrigger, SplitText, ScrambleText, Flip, DrawSVG), Lenis e Three.js, todos
-auto-hospedados, mais os PDFs (PT e EN, 7 páginas cada), a imagem de
+auto-hospedados, mais os PDFs (PT e EN, 6 páginas cada), a imagem de
 compartilhamento e um reel de 21,5 s feito em HyperFrames. A fonte e o passo a
 passo para regerar estão em `gui/_src/` (fora do deploy), e o DNA visual
 (cores, tipo, movimento, regras) está em `gui/_src/DESIGN.md`. Mesma regra dos
@@ -149,12 +149,13 @@ o que não abriu ficou sem clique (Gabriela Seleme, brazukaclub.com e cinco site
 O Gui pediu foco em IA e criação de conteúdo (séries verticais/novelas, curtas, anúncios, reels). A seção de vídeo
 abre com os quatro formatos e as ferramentas criativas. FJU: o site roda na infraestrutura da igreja (Kubernetes,
 banco próprio, GitLab), sem link público por enquanto; o SUPERA é interno (sem link, tem dados pessoais); o Quiz
-tem link (quiz-gray-five.vercel.app). Foccus e o domínio novo da Gabriela (gseleme.com.br) entram sem link até
+ficou sem link (pedido do Gui em 02/12/2026, junto com o da Couponlandia; os dois só mostram o identificador). Foccus e o domínio novo da Gabriela (gseleme.com.br) entram sem link até
 publicarem.
 Ainda em 02/12: Agentes de IA subiu para logo depois da Orquestração (menu: Perfil, Orquestração, Agentes de IA,
 Vídeo com IA, Aplicativos, Experiência, Competências; na barra apertada os links têm 5 px de lado). Link provisório de
 projeto pronto ganha o selo "link em desenvolvimento" (`.prod__dev` / `.app__dev`): Foccus, Gabriela (gabi-rho),
-Kashi e Quiz. FJU: entrou em produção pelo checklist corporativo de go-live da TI da igreja (pentest, carga, restore,
+Kashi e Lumen. **Lumen, HQ interativa** (lumen.cuoncient.com, logo depois da Judzi): experiência de lançamento
+de uma HQ da Lúmen Editora com duas missões 2D no navegador; valores da proposta não vão para a página. FJU: entrou em produção pelo checklist corporativo de go-live da TI da igreja (pentest, carga, restore,
 monitoramento, rollback, GMUD); o nome interno do documento não vai para a página. Linha do tempo começa em 2023
 (fullstack júnior na DUACT) e cada item diz onde foi (tipo de empresa + nome), pedido do Gui.
 
