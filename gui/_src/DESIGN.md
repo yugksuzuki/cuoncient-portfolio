@@ -188,7 +188,7 @@ Ficou de propósito: os medidores circulares. Eles repetem o formato do PageSpee
 
 ## Impressão
 
-O PDF é a mesma página com `@media print`: papel branco, 7 páginas A4 (eram 4 até as seções de orquestração e vídeo; no papel a malha, a mesa e os botões somem, as seis etapas viram uma linha e as camadas ficam em duas colunas), sem capa animada, perfil, agenda, parede, fluxos, painel ao vivo nem reel. O 鈴木 恵二 aparece ao lado do nome, o rosto em 40 pt e um QR code de `suzuki.cuoncient.com` no canto direito do cabeçalho. Gerado com Playwright (`emulateMedia print`, A4) em PT e EN; antes de imprimir, o script rola a página inteira (para as animações de entrada terminarem: sem isso os cases saíam em branco) e tira o `loading="lazy"` do avatar.
+O PDF é a mesma página com `@media print`: papel branco, 6 páginas A4 (eram 4 até as seções de orquestração e vídeo; no papel a malha, a mesa e os botões somem, as seis etapas viram uma linha e as camadas ficam em duas colunas), sem capa animada, perfil, agenda, parede, fluxos, painel ao vivo nem reel. O 鈴木 恵二 aparece ao lado do nome, o rosto em 40 pt e um QR code de `suzuki.cuoncient.com` no canto direito do cabeçalho. Gerado com Playwright (`emulateMedia print`, A4) em PT e EN; antes de imprimir, o script rola a página inteira (para as animações de entrada terminarem: sem isso os cases saíam em branco) e tira o `loading="lazy"` do avatar.
 
 
 ## Contato salvo e cabeçalhos
